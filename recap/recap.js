@@ -1,5 +1,8 @@
 'use strict';
 
+// Set this to the final video URL when the greetings are ready.
+const greetingVideo = '';
+
 const songs = {
   lullaby: ['Антиколыбельная', 'Лжедмитрий IV, DEEP-EX-SENSE, Сны Саламандры'],
   ghosts: ['Призраки настоящего', 'Лжедмитрий IV, ТЕППО, DEEP-EX-SENSE'],
@@ -95,6 +98,8 @@ const footer = document.querySelector('footer');
 const music = $('music');
 const sound = $('sound');
 const volume = $('volume');
+const greetingPlayer = $('greetingPlayer');
+const greetingClip = $('greetingClip');
 const play = $('play');
 const last = chapters.length - 1;
 let page = 0;
@@ -156,8 +161,7 @@ function refreshPlayer() {
   sound.setAttribute('aria-label', 'Звук');
   sound.setAttribute('aria-pressed', String(!music.muted));
   sound.title = music.muted ? 'Включить звук' : 'Выключить звук';
-  const liveLink = slides.querySelector('a');
-  if (liveLink) liveLink.href = music.muted ? 'live.html#silent' : 'live.html';
+  document.querySelector('.brand').href = music.muted ? 'index.html#silent' : 'index.html';
 }
 
 function startAudio() {
@@ -211,13 +215,35 @@ function chapterView({ intro, headline, note, list, art, punchline }) {
   if (page === last) {
     const links = document.createElement('div');
     links.className = 'end-links';
-    links.innerHTML = '<a class="primary" href="live.html">К эфиру <svg aria-hidden="true"><use href="#arrow"/></svg></a>' +
-      '<button id="restart">Сначала</button>';
-    links.querySelector('button').addEventListener('click', () => go(0));
+    if (greetingVideo) {
+      links.innerHTML = '<button class="primary" id="greetings">Поздравления <svg aria-hidden="true"><use href="#arrow"/></svg></button>';
+      links.querySelector('#greetings').addEventListener('click', openGreetings);
+    } else {
+      links.classList.add('coming');
+      links.innerHTML = '<span>Скоро здесь будут видеопоздравления</span>';
+    }
+    const restart = document.createElement('button');
+    restart.id = 'restart';
+    restart.textContent = 'Сначала';
+    restart.addEventListener('click', () => go(0));
+    links.append(restart);
     section.append(links);
   }
   return section;
 }
+
+function openGreetings() {
+  music.pause();
+  greetingPlayer.showModal();
+  greetingClip.src = greetingVideo;
+  greetingClip.volume = volume.valueAsNumber / 100 || lastVolume / 100;
+  greetingClip.muted = music.muted;
+  greetingClip.play().catch(() => { /* Native play controls remain available. */ });
+}
+greetingPlayer.addEventListener('close', () => {
+  greetingClip.pause();
+  if (!paused && !document.hidden) startAudio();
+});
 
 function go(index) {
   if (index < 0 || index > last || (started && page === index)) return;
@@ -270,7 +296,7 @@ $('open').addEventListener('click', () => go(1));
 $('next').addEventListener('click', () => go(page + 1));
 $('prev').addEventListener('click', () => go(page - 1));
 document.addEventListener('keydown', event => {
-  if (event.target === volume) return;
+  if (event.target === volume || greetingPlayer.open) return;
   if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
   if (event.key === 'ArrowRight') go(page + 1);
   else if (event.key === 'ArrowLeft') go(page - 1);
@@ -301,10 +327,14 @@ slides.addEventListener('pointerup', event => {
 });
 
 document.addEventListener('visibilitychange', () => {
+  if (greetingPlayer.open) {
+    if (document.hidden) greetingClip.pause();
+    return;
+  }
   if (document.hidden) music.pause();
   else if (started && !paused) startAudio();
 });
-window.addEventListener('pagehide', () => music.pause());
+window.addEventListener('pagehide', () => { music.pause(); greetingClip.pause(); });
 progress[0].setAttribute('aria-current', 'step');
 try {
   const saved = JSON.parse(localStorage.getItem(volumeKey));
@@ -313,4 +343,5 @@ try {
     volume.value = saved.muted ? 0 : lastVolume;
   }
 } catch { /* Use the default when storage is unavailable. */ }
+if (location.hash === '#silent') volume.value = 0;
 setVolume(volume.valueAsNumber, false);

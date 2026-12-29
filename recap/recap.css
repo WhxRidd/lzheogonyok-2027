@@ -332,6 +332,29 @@ h2 em { color:var(--accent); font-style:normal }
 .wall use { fill:var(--accent) }
 .shoes svg { transform:rotate(-12deg) }
 .end-links { grid-area:3/1; gap:2em; margin-top:2cqh; z-index:1; animation-delay:.16s }
+.end-links.coming {
+  flex-direction:column;
+  align-items:flex-start;
+  gap:min(1.5cqh,14px);
+  font-size:clamp(16px,min(1.75cqw,4.5cqh),32px);
+  font-weight:650;
+}
+.coming span { text-wrap:balance }
+.coming #restart { color:var(--accent); border-color:currentColor; padding:8px 0 }
+#greetingPlayer {
+  background:#0a1016;
+  border:0;
+  border-radius:14px;
+  color:var(--paper);
+  padding:0;
+  width:min(1200px,96vw);
+  max-width:none;
+  max-height:96dvh;
+}
+#greetingPlayer::backdrop { background:#030509ee }
+#greetingPlayer form { text-align:right }
+#greetingPlayer button { padding:12px 18px; font-weight:700 }
+#greetingClip { display:block; width:100%; max-height:calc(96dvh - 52px); background:black }
 #sound.preview { width:auto; aspect-ratio:auto; height:44px; padding:0 16px; border-radius:50px; display:flex; gap:8px; font-size:14px; font-weight:700 }
 #sound.preview svg { width:21px; height:21px }
 #sound.preview::before { content:"Включить звук" }
@@ -391,7 +414,8 @@ footer { gap:20px; margin-top:1vh }
   .punchline { grid-area:4/1; font-size:min(12.2cqw,9.5cqh); margin-top:5cqh }
   .sticker { width:min(89cqw,49cqh); margin-top:3cqh }
   .end-links { gap:7cqw; margin-top:4cqh }
-  .end-links .primary { gap:1em }
+  .end-links .primary { gap:.6em; padding:0 1em; font-size:min(4.65cqw,22px) }
+  .end-links.coming { align-items:center; font-size:min(5.2cqw,4.5cqh); max-width:18em; margin-top:2.5cqh }
   .steps,.now { gap:10px }
   .metadata { font-size:clamp(14px,3.6vw,20px); text-align:left }
   .metadata > * { white-space:normal; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; line-height:1.14 }
@@ -409,6 +433,8 @@ footer { gap:20px; margin-top:1vh }
   #progress button::after { height:3px }
   .metadata { font-size:13px }
   .end-links { margin-top:0; gap:1em }
+  .end-links .primary { gap:.5em; padding-inline:.9em }
+  .end-links.coming { gap:0; font-size:14px }
   #restart { font-size:14px }
 }
 @media (max-width:640px), (max-height:560px) {
