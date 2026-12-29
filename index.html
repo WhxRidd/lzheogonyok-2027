@@ -11,9 +11,9 @@
 <meta property="og:locale" content="ru_RU">
 <meta property="og:title" content="Лжеогонёк 2027">
 <meta property="og:description" content="Дип, Дима, у курантов срочный заказ. Впиливаемся!">
-<meta property="og:image" content="https://whxridd.github.io/lzheogonyok-2027/host.jpg">
+<meta property="og:image" content="https://whxridd.github.io/lzheogonyok-2027/cicada.jpg">
 <link rel="preload" as="image" href="hosts.jpg">
-<link rel="preload" as="image" href="host.jpg">
+<link rel="preload" as="image" href="cicada.jpg">
 <!-- Onest
 Copyright 2021 The Onest Project Authors (https://github.com/googlefonts/onest)
 
@@ -319,9 +319,9 @@ header{display:flex;align-items:center;justify-content:space-between;gap:.45em;m
 .monitor{position:absolute;inset:0 0 0 auto;width:51.5%;display:grid;align-items:center;justify-items:stretch;overflow:hidden}
 .frame{width:100%;height:100%;max-height:39vw;container-type:size;position:relative;overflow:hidden;
   mask-image:linear-gradient(90deg,transparent 0%,#0002 8%,#000 29%);background:var(--ink)}
-.picture{position:absolute;width:max(100cqw,150cqh);aspect-ratio:3/2;left:50%;top:50%;translate:-50% -50%;background:url("host.jpg") center/cover no-repeat}
+.picture{position:absolute;width:max(100cqw,150cqh);aspect-ratio:3/2;left:50%;top:50%;translate:-50% -50%;background:url("cicada.jpg") center/cover no-repeat}
 .picture.group-a{background-image:url("cast-a.jpg");background-size:201% 201%}
-.picture.group-b{background-image:url("cast-b.jpg");background-size:201% 201%}
+.picture.group-b{background-image:url("cicada-cast.webp");background-size:201% 201%}
 .picture.group-c{background-image:url("cast-c.jpg");background-size:201% 201%}
 .picture.cat{background-image:url("cat.jpg")}
 .monitor:before{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(0deg,#02050ad9,transparent 26%,transparent 84%,#0003)}
@@ -477,6 +477,7 @@ h1.very-long{font-size:clamp(23px,2.68vw,68px)}
   #streamVolume{height:39px}
   .scene{display:block}
   .monitor{width:100%;height:clamp(137px,46vw,365px);position:relative;display:block}
+  [data-mode=intro] .monitor,.monitor:has([data-guest="5"],[data-guest="7"]){height:56vw}
   .frame{mask-image:none;max-height:none}
   .picture{top:57%}
   .stamp{right:2.6vw;top:2.6vw;font-size:clamp(10px,2.7vw,15px)}
@@ -529,9 +530,9 @@ h1.very-long{font-size:clamp(23px,2.68vw,68px)}
     </header>
     <div class="scene">
       <div class="monitor">
-        <div class="frame"><div class="picture" id="picture" role="img" aria-label="Мандарин с микрофоном в золотой бабочке"></div></div>
+        <div class="frame"><div class="picture" id="picture" role="img" aria-label="Зелёная цикада в золотой бабочке самозабвенно поёт в микрофон"></div></div>
         <div class="stamp"><span id="mode">Эфир</span><time id="clock">23:50</time></div>
-        <div class="caption"><strong id="guest">МС Мандарин</strong><span id="role">Ведущий • 179 ₽/кг</span></div>
+        <div class="caption"><strong id="guest">МС Цикада</strong><span id="role">Ведущая • Микрофон для красоты</span></div>
       </div>
       <div class="script">
         <div id="copy" aria-live="polite" aria-atomic="true">
@@ -578,6 +579,7 @@ h1.very-long{font-size:clamp(23px,2.68vw,68px)}
 <canvas id="confetti" hidden aria-hidden="true"></canvas>
 <audio id="trackClip" preload="auto" loop></audio>
 
+<script src="crossfade.js"></script>
 <script>
 'use strict';
 const byId=id=>document.getElementById(id);
@@ -649,8 +651,8 @@ const episodes = [
   {
     img:5, type:'11 сентября • Сингл', title:'Песнь о лете', clip:'recap/cut-04.mp3',
     credit:'DEEP-EX-SENSE',
-    guest:'МС Мандарин', role:'Прямое включение из сугроба',
-    alt:'Мандарин в гавайской рубашке и очках загорает на снегу',
+    guest:'МС Цикада', role:'Прямое включение из сугроба',
+    alt:'Цикада в гавайской рубашке и тёмных очках загорает в шезлонге посреди сугроба',
     sender:'Календарь_Дипа', tip:2001,
     question:'Дип выпустил «Песнь о лете» в сентябре. Я по его календарю сейчас в отпуске. Сланцы вмёрзли в Байкал. Когда у нас Новый год?',
     chat:'Куранты', line:'Подписываюсь под вопросом.',
@@ -675,14 +677,14 @@ const episodes = [
   {
     img:7, type:'Вырезали из интервью', title:'ИИ убивает музыку?',
     credit:'То, что не вошло в ролик RESONANCE',
-    guest:'МС Мандарин', role:'Впервые задумался о происхождении',
-    alt:'Растроганный мандарин в золотой бабочке держит звезду',
-    sender:'МС_Мандарин', tip:179,
-    question:'Дип, ты сказал, что если нейросеткой искренне, ради мема и без монетизации, то можно. Я вроде по всем пунктам прохожу. Кроме одного…',
-    chat:'Касса_самообслуживания', line:'Положите ведущего на весы.',
+    guest:'МС Цикада', role:'Премия «Голос дачного посёлка»',
+    alt:'Растроганная цикада в золотой бабочке прижимает к себе награду в форме звезды',
+    sender:'МС_Цикада', tip:179,
+    question:'Дип, ты сказал, что с нейросеткой ради мема и без монетизации можно. Я сделала ремикс на своё «ц-ц-ц». Соседи скинулись мне на 179 ₽, чтобы я замолчала. Это монетизация?',
+    chat:'Сосед_по_даче', line:'Я два раза переводил.',
     choices:[
-      ['А 179 ₽ за кило — монетизация?','Да я с этого ни копейки не видел! Вы хоть раз в магазине видели, чтобы деньги отдали мандарину?','Кассир','Пакет брать будете?'],
-      ['Снять с него ценник','Спасибо. Впервые в жизни я независимый артист. Без лейбла. Даже наклейку с жопы сняли.','Овощной_отдел','Потеряли ещё одного фрешмена.']
+      ['Это заказ трека «Тишина»','Выпустила ровно в полночь. В 00:01 сосед включил перфоратор. Уже ремикс.','Сосед_по_даче','Я думал, там место под мой куплет.'],
+      ['А звезду за что дали?','За живой звук! Я три часа пела без микрофона. Один мужик всё кричал «Бис!». На записи разобрали. Он кричал «Брысь!»','Звукорежиссёр','Микрофон я вообще домой унёс в июне.']
     ]
   }
 ];
@@ -698,75 +700,41 @@ let mode='intro', timeouts=[], ringing=0;
 function schedule(cb,ms){timeouts.push(setTimeout(cb,ms))}
 function clearTimers(){timeouts.forEach(clearTimeout);timeouts=[]}
 
-const track=byId('trackClip'), volume=byId('streamVolume');
+const volume=byId('streamVolume');
 const volumeKey='lzheogonyok.stream.volume';
-let volumeGain;
+const music=new MusicCrossfade(byId('trackClip'),state=>{
+  const id=state==='playing'?'nowPlaying':state==='loading'?'trackLoading':'retryTrack';
+  for(const item of byId('trackStatus').children)item.hidden=item.id!==id;
+});
 try{
   const level=Number(localStorage.getItem(volumeKey)) || JSON.parse(localStorage.getItem('lzheogonyok.recap.volume'))?.level;
   if(Number.isInteger(level) && level>0 && level<=100)volume.value=level;
 }catch{ /* Storage can be disabled. */ }
-function applyVolume(gesture){
-  const level=volume.valueAsNumber/100;
+function applyVolume(){
   const text=volume.value+'%';
   byId('volumeText').textContent=text;
   volume.setAttribute('aria-valuetext',text);
-  if(!volumeGain){
-    try{track.volume=level}catch{ /* Some mobile browsers only support Web Audio volume. */ }
-    if(gesture && Math.abs(track.volume-level)>.001 && window.AudioContext && location.protocol!=='file:'){
-      try{
-        const context=new AudioContext();
-        const gain=context.createGain();
-        context.createMediaElementSource(track).connect(gain).connect(context.destination);
-        volumeGain=gain;
-      }catch{ /* Keep native playback available. */ }
-    }
-  }
-  if(volumeGain){
-    volumeGain.gain.value=level;
-    if(gesture && volumeGain.context.state==='suspended')volumeGain.context.resume().catch(()=>{});
-  }
+  music.setVolume(volume.valueAsNumber/100);
 }
-applyVolume(false);
+applyVolume();
 volume.addEventListener('input',()=>{
-  applyVolume(true);
+  applyVolume();
   try{localStorage.setItem(volumeKey,volume.value)}catch{ /* Keep the level for this visit. */ }
 });
 
 function selectClip({clip,title}){
-  if(!clip || track.getAttribute('src')===clip)return;
+  if(!clip)return;
   byId('trackStatus').hidden=false;
   byId('playingTitle').textContent='Играет «'+title+'»';
-  track.src=clip;
-  playClip();
+  music.play(clip);
 }
 function resetClip(){
-  track.pause();
+  music.pause(true);
   byId('trackStatus').hidden=true;
   byId('playingTitle').textContent='';
-  if(track.hasAttribute('src')){
-    track.removeAttribute('src');
-    track.load();
-  }
 }
-function showPlayback(id){
-  for(const item of byId('trackStatus').children)item.hidden=item.id!==id;
-}
-function playClip(){
-  const src=track.src;
-  showPlayback('trackLoading');
-  applyVolume(true);
-  if(track.error)track.load();
-  track.play().catch(error=>{
-    if(track.src===src && error.name!=='AbortError')showPlayback('retryTrack');
-  });
-}
-track.addEventListener('playing',()=>showPlayback('nowPlaying'));
-track.addEventListener('error',()=>showPlayback('retryTrack'));
-track.addEventListener('pause',()=>{
-  if(track.paused && track.hasAttribute('src'))showPlayback('retryTrack');
-});
-byId('retryTrack').addEventListener('click',playClip);
-window.addEventListener('pagehide',()=>track.pause());
+byId('retryTrack').addEventListener('click',()=>music.play());
+window.addEventListener('pagehide',()=>music.pause());
 function button(text, cb, style='primary', withIcon=false){
   const b=document.createElement('button');
   b.type='button'; b.className=style;
@@ -992,7 +960,7 @@ function openRecap(){
 function finale(){
   clearTimers();mode='greeting';
   goal(target,'Шейх',250);byId('date').textContent='1 января 2027';
-  television(8,{guest:'ЛжеДипы и чат',role:'Дождались!',alt:'Мандарин, заяц, привидение и мухомор встречают Новый год вместе'},'00:00');
+  television(8,{guest:'ЛжеДипы и чат',role:'Дождались!',alt:'МС Цикада, заяц, привидение и мухомор встречают Новый год вместе'},'00:00');
   write({eyebrow:'DEEP-EX-SENSE  ✦  Лжедмитрий IV',title:'С Новым годом!',style:'final',
     speech:'Дип, Дима, спасибо за вашу музыку и за вечера, когда заходишь на стрим на пять минут, а уходишь уже утром.\n\nЖелаю вам в 2027-м на концерте опустить микрофоны и услышать, как весь зал до последнего слова дочитывает за вас. Обнял обоих!'});
   chat('Пряник','Дип, а можно теперь микрофон пониже?');

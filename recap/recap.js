@@ -95,7 +95,7 @@ const $ = id => document.getElementById(id);
 const slides = $('slides');
 const cover = slides.querySelector('.cover');
 const footer = document.querySelector('footer');
-const music = $('music');
+const music = new MusicCrossfade($('music'), refreshPlayer);
 const sound = $('sound');
 const volume = $('volume');
 const greetingPlayer = $('greetingPlayer');
@@ -107,15 +107,10 @@ let started = false;
 let paused = false;
 const volumeKey = 'lzheogonyok.recap.volume';
 let lastVolume = 80;
-let volumeGain;
 
 function setVolume(percent, remember = true) {
   if (percent > 0) lastVolume = percent;
-  music.muted = percent === 0;
-  if (volumeGain) volumeGain.gain.value = percent / 100;
-  else {
-    try { music.volume = percent / 100; } catch { /* Try Web Audio on playback. */ }
-  }
+  music.setVolume(percent / 100);
   volume.value = percent;
   volume.style.setProperty('--fill', percent + '%');
   volume.setAttribute('aria-valuetext', percent + '%');
@@ -126,21 +121,6 @@ function setVolume(percent, remember = true) {
     } catch { /* Private storage may be disabled. */ }
   }
   refreshPlayer();
-}
-
-// Some mobile browsers keep HTMLMediaElement.volume fixed at 1.
-function prepareVolume() {
-  const level = volume.valueAsNumber / 100;
-  if (!volumeGain && Math.abs(music.volume - level) > .001 && window.AudioContext && location.protocol !== 'file:') {
-    try {
-      const context = new AudioContext();
-      const gain = context.createGain();
-      gain.gain.value = level;
-      context.createMediaElementSource(music).connect(gain).connect(context.destination);
-      volumeGain = gain;
-    } catch { /* Keep native playback available. */ }
-  }
-  if (volumeGain?.context.state === 'suspended') volumeGain.context.resume().catch(() => {});
 }
 
 const progress = chapters.map(({ label }, index) => {
@@ -164,20 +144,9 @@ function refreshPlayer() {
   document.querySelector('.brand').href = music.muted ? 'index.html#silent' : 'index.html';
 }
 
-function startAudio() {
-  prepareVolume();
-  music.play().catch(error => {
-    // Rapid navigation cancels play() on the previous source.
-    if (error.name !== 'AbortError') refreshPlayer();
-  });
-}
-
 function changeTrack({ file, music: key }) {
-  music.pause();
-  music.src = 'recap/' + file;
   [$('track').textContent, $('artist').textContent] = songs[key];
-  if (!paused) startAudio();
-  refreshPlayer();
+  music.play('recap/' + file);
 }
 
 function chapterView({ intro, headline, note, list, art, punchline }) {
@@ -242,7 +211,7 @@ function openGreetings() {
 }
 greetingPlayer.addEventListener('close', () => {
   greetingClip.pause();
-  if (!paused && !document.hidden) startAudio();
+  if (!paused && !document.hidden) music.play();
 });
 
 function go(index) {
@@ -265,17 +234,15 @@ function go(index) {
   changeTrack(chapter);
 }
 
-for (const event of ['play', 'pause', 'volumechange', 'error']) music.addEventListener(event, refreshPlayer);
 volume.addEventListener('input', () => {
   setVolume(volume.valueAsNumber);
-  if (started) prepareVolume();
 });
 play.addEventListener('click', () => {
   paused = !music.paused;
   if (paused) music.pause();
   else {
     if (music.muted) setVolume(lastVolume);
-    startAudio();
+    music.play();
   }
 });
 sound.addEventListener('click', () => {
@@ -287,7 +254,7 @@ sound.addEventListener('click', () => {
   setVolume(music.muted ? lastVolume : 0);
   if (!music.muted && music.paused) {
     paused = false;
-    startAudio();
+    music.play();
   }
   refreshPlayer();
 });
@@ -332,7 +299,7 @@ document.addEventListener('visibilitychange', () => {
     return;
   }
   if (document.hidden) music.pause();
-  else if (started && !paused) startAudio();
+  else if (started && !paused) music.play();
 });
 window.addEventListener('pagehide', () => { music.pause(); greetingClip.pause(); });
 progress[0].setAttribute('aria-current', 'step');
