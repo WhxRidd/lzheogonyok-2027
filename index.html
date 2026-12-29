@@ -350,6 +350,24 @@ h1.intro,h1.final{font:400 6.08vw/1.12 Lobster,Georgia,serif;letter-spacing:-.02
 h1.final{font-size:4.65vw}
 h1.very-long{font-size:clamp(23px,2.68vw,68px)}
 #credit{color:#b4c8cb;margin:-.35em 0 1.05em;font-weight:590}
+#trackPlayer{
+  display:flex;align-items:center;gap:.85em;margin:-.5em 0 .85em;
+  font-size:clamp(12px,1.04vw,24px);font-weight:750;line-height:1.25;
+}
+#trackToggle{display:flex;align-items:center;gap:.55em;padding:0;min-height:38px;color:var(--aqua);white-space:nowrap}
+#trackToggle svg{width:2.3em;height:2.3em;padding:.56em;color:var(--ink);background:var(--aqua);border-radius:50%;stroke:none;fill:currentColor}
+#trackToggle:hover svg{background:white}
+#trackToggle .pause-icon,#trackToggle.playing .play-icon{display:none}
+#trackToggle.playing .pause-icon{display:block}
+#trackSeek{
+  appearance:none;-webkit-appearance:none;flex:1;min-width:0;width:100%;height:34px;margin:0;cursor:pointer;
+  background:linear-gradient(to right,var(--aqua) var(--position,0%),#ffffff47 var(--position,0%)) center / 100% 4px no-repeat;
+}
+#trackSeek:focus-visible{outline:2px solid white;outline-offset:2px}
+#trackSeek::-webkit-slider-thumb{appearance:none;width:12px;height:12px;border-radius:50%;background:var(--aqua)}
+#trackSeek::-moz-range-thumb{width:12px;height:12px;border:none;border-radius:50%;background:var(--aqua)}
+#trackTime{color:#c4e3e2;white-space:nowrap;font-variant-numeric:tabular-nums}
+#trackError{color:var(--gold)}
 #mail,.choices-picked{color:var(--gold);font-weight:770;display:flex;align-items:center;gap:.5em;margin:0 0 .46em}
 #speech{white-space:pre-line;text-wrap:pretty;letter-spacing:-.008em;line-height:1.43;color:#f5f8fa;font-weight:520}
 .donation{
@@ -527,6 +545,18 @@ h1.very-long{font-size:clamp(23px,2.68vw,68px)}
           <div class="eyebrow" id="eyebrow">DEEP-EX-SENSE <span>✦</span> Лжедмитрий IV</div>
           <h1 class="intro" id="title">Лжеогонёк</h1>
           <p id="credit" hidden></p>
+          <div id="trackPlayer" role="group" aria-label="Фрагмент трека" hidden>
+            <button type="button" id="trackToggle">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path class="play-icon" d="M5 2 22 12 5 22Z"/>
+                <path class="pause-icon" d="M4 3h6v18H4zm10 0h6v18h-6z"/>
+              </svg>
+              <span id="trackLabel">Слушать</span>
+            </button>
+            <input type="range" id="trackSeek" min="0" max="16" step=".1" value="0" aria-label="Позиция в треке">
+            <span id="trackTime" aria-hidden="true"></span>
+            <span id="trackError" hidden>Трек не загрузился</span>
+          </div>
           <div id="message">
             <div id="mail" hidden>
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.5 3.1 12.8C-2.8 6.5 5.9-1 12 5.4 18.1-1 26.8 6.5 20.9 12.8Z"/></svg>
@@ -566,6 +596,7 @@ h1.very-long{font-size:clamp(23px,2.68vw,68px)}
 <audio id="bell" preload="auto" src="bell.wav"></audio>
 <audio id="crunch" preload="auto" src="crunch.wav"></audio>
 <audio id="purr" preload="auto" src="purr.wav"></audio>
+<audio id="trackClip" preload="auto"></audio>
 
 <script>
 'use strict';
@@ -584,7 +615,7 @@ const episodes = [
     ]
   },
   {
-    img:1, type:'2 января • Сингл', title:'Призраки настоящего',
+    img:1, type:'2 января • Сингл', title:'Призраки настоящего', clip:'recap/cut-02.mp3',
     credit:'Лжедмитрий IV, ТЕППО, DEEP-EX-SENSE',
     guest:'ВИА «Простыни»', role:'Три тенора • одна стирка',
     alt:'Три привидения с микрофоном в наушниках и золотых цепях',
@@ -610,7 +641,7 @@ const episodes = [
     ]
   },
   {
-    img:3, type:'31 июля • Сингл', title:'Жабры',
+    img:3, type:'31 июля • Сингл', title:'Жабры', clip:'recap/cut-03.mp3',
     credit:'Lodoss и DEEP-EX-SENSE',
     guest:'Сельдь MC', role:'Участница шоу «Голос» под шубой',
     alt:'Селёдка под шубой в наушниках поёт в микрофон',
@@ -623,7 +654,7 @@ const episodes = [
     ]
   },
   {
-    img:4, type:'14 августа • Сингл', title:'Антиколыбельная',
+    img:4, type:'14 августа • Сингл', title:'Антиколыбельная', clip:'recap/cut-06.mp3',
     credit:'Лжедмитрий IV, DEEP-EX-SENSE, Сны Саламандры',
     guest:'Заяц', role:'Бодрствует с 14 августа',
     alt:'Заяц в ночном колпаке с красными от бессонницы глазами',
@@ -636,7 +667,7 @@ const episodes = [
     ]
   },
   {
-    img:5, type:'11 сентября • Сингл', title:'Песнь о лете',
+    img:5, type:'11 сентября • Сингл', title:'Песнь о лете', clip:'recap/cut-04.mp3',
     credit:'DEEP-EX-SENSE',
     guest:'МС Мандарин', role:'Прямое включение из сугроба',
     alt:'Мандарин в гавайской рубашке и очках загорает на снегу',
@@ -685,7 +716,11 @@ const media=[...document.querySelectorAll('audio')];
 const toggle=byId('sound'), silentMotion=matchMedia('(prefers-reduced-motion:reduce)');
 const picks=[];
 let mode='intro', soundEnabled=true, timeouts=[], ringing=0;
-const levels={theme:.65,claps:.47,beat:.48,bell:.74,crunch:.61,purr:.89};
+const levels={theme:.65,claps:.47,beat:.48,bell:.74,crunch:.61,purr:.89,trackClip:.8};
+try{
+  const saved=JSON.parse(localStorage.getItem('lzheogonyok.recap.volume'));
+  if(saved?.level>0 && saved.level<=100)levels.trackClip=saved.level/100;
+}catch{ /* Use the default volume when storage is unavailable. */ }
 for(const a of media){
   a.volume=levels[a.id];
   for(const ev of ['play','ended','pause'])a.addEventListener(ev,refreshSound);
@@ -705,11 +740,74 @@ function play(id, mix=false){
 }
 function schedule(cb,ms){timeouts.push(setTimeout(cb,ms))}
 function clearTimers(){timeouts.forEach(clearTimeout);timeouts=[]}
+const track=byId('trackClip'), player=byId('trackPlayer'), seek=byId('trackSeek');
+let trackRequested=false;
+function timeLabel(seconds){
+  return Math.floor(seconds/60)+':'+String(Math.floor(seconds%60)).padStart(2,'0');
+}
+function trackPosition(){
+  const duration=Number.isFinite(track.duration)?track.duration:16;
+  const current=track.currentTime;
+  seek.max=duration;
+  seek.value=current;
+  seek.style.setProperty('--position',Math.min(100,current/duration*100)+'%');
+  const time=timeLabel(current)+' / '+timeLabel(duration);
+  byId('trackTime').textContent=time;
+  seek.setAttribute('aria-valuetext',time);
+}
+function trackControls(){
+  if(player.hidden)return;
+  const failed=Boolean(track.error);
+  const playing=!track.paused && !failed;
+  byId('trackToggle').classList.toggle('playing',playing);
+  byId('trackLabel').textContent=failed?'Повторить':playing?'Пауза':track.ended?'Ещё раз':'Слушать';
+  byId('trackError').hidden=!failed;
+  byId('trackTime').hidden=seek.hidden=failed;
+  trackPosition();
+}
+function selectClip(src){
+  trackRequested=false;
+  player.hidden=!src;
+  track.pause();
+  if(src){
+    track.src=src;
+    trackControls();
+  }else if(track.hasAttribute('src')){
+    track.removeAttribute('src');
+    track.load();
+  }
+}
+function playClip(){
+  trackRequested=true;
+  if(!soundEnabled || player.hidden || !track.paused)return;
+  quiet();
+  if(track.error)track.load();
+  if(track.ended)track.currentTime=0;
+  track.play().catch(trackControls);
+}
+for(const event of ['play','pause','loadedmetadata','ended','error'])track.addEventListener(event,trackControls);
+track.addEventListener('timeupdate',trackPosition);
+track.addEventListener('ended',()=>{trackRequested=false});
+seek.addEventListener('input',()=>{
+  track.currentTime=seek.valueAsNumber;
+  trackPosition();
+});
+byId('trackToggle').addEventListener('click',()=>{
+  if(!track.paused){
+    trackRequested=false;
+    track.pause();
+  }else{
+    if(!soundEnabled)toggle.click();
+    playClip();
+  }
+});
+window.addEventListener('pagehide',()=>track.pause());
 toggle.addEventListener('click',()=>{
   soundEnabled=!soundEnabled;
   toggle.setAttribute('aria-pressed',String(soundEnabled));
   byId('soundText').textContent=soundEnabled?'Звук вкл.':'Звук выкл.';
   if(!soundEnabled)quiet();
+  else if(!player.hidden){if(trackRequested)playClip()}
   else if(mode==='battle')rap();
   else if(mode==='cat')play('purr');
   else if(mode!=='bells')play('theme');
@@ -761,7 +859,8 @@ function message(sender,speech,tip){
   byId('tipAmount').textContent=tip ? rubles(tip) : '';
   byId('speech').textContent=speech;
 }
-function write({title,eyebrow,credit='',sender='',tip,speech,style=''}){
+function write({title,eyebrow,credit='',sender='',tip,speech,style='',clip}){
+  selectClip(clip);
   byId('title').className=style;
   byId('title').textContent=title; byId('eyebrow').textContent=eyebrow;
   byId('credit').textContent=credit;byId('credit').hidden=!credit;
@@ -873,12 +972,13 @@ function show(index){
   const total=episodes.slice(0,index+1).reduce((sum,order)=>sum+order.tip,openingTotal);
   goal(total,ep.sender,ep.tip);
   write({title:ep.title,eyebrow:'Донат '+(index+1)+'/'+episodes.length+'  •  '+ep.type,
-         credit:ep.credit,sender:ep.sender,tip:ep.tip,speech:ep.question});
+         credit:ep.credit,sender:ep.sender,tip:ep.tip,speech:ep.question,clip:ep.clip});
   announceTip(ep);
   chat(ep.chat,ep.line);
   actions(...ep.choices.map(([answer,reply,who,what],i)=>button(answer,()=>{
     mode='reply';picks[index]=i;
-    play('claps');
+    if(ep.clip)playClip();
+    else play('claps');
     message('',reply);
     if(index===2 && i===1){
       television(6,{guest:'Лжеель IV',role:'Кинопробы в «Ёлки 617»',alt:'Растерянная ёлка на съёмочной площадке'},'23:53');
