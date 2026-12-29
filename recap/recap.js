@@ -32,7 +32,8 @@ const chapters = [
   {
     label: 'Ожидание', theme: 'ink', music: 'sight', file: 'cut-05.mp3',
     headline: 'Вас <em>очень</em><br>ждали в…',
-    list: ['Краснодаре', 'Ростове', 'Воронеже', 'Калининграде']
+    list: ['Краснодаре', 'Ростове', 'Воронеже', 'Калининграде', 'Иркутске'],
+    punchline: 'ДА ВЕЗДЕ!'
   },
   {
     label: 'Что скрывает лес', theme: 'rose', music: 'lullaby', file: 'cut-06.mp3',
@@ -134,7 +135,7 @@ function changeTrack({ file, music: key }) {
   refreshPlayer();
 }
 
-function chapterView({ intro, headline, note, list, art }) {
+function chapterView({ intro, headline, note, list, art, punchline }) {
   const section = document.createElement('section');
   section.className = 'chapter';
   const copy = document.createElement('div');
@@ -159,6 +160,12 @@ function chapterView({ intro, headline, note, list, art }) {
     sticker.setAttribute('aria-hidden', 'true');
     sticker.innerHTML = illustrations[art];
     section.append(sticker);
+  }
+  if (punchline) {
+    const line = document.createElement('strong');
+    line.className = 'punchline';
+    line.textContent = punchline;
+    section.append(line);
   }
   if (page === last) {
     const links = document.createElement('div');

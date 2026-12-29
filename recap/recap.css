@@ -262,6 +262,20 @@ h2 em { color:var(--accent); font-style:normal }
 .names li:nth-child(3n) { rotate:-1deg; background:var(--ink); color:var(--paper); margin-right:10% }
 .names li:nth-child(4n) { rotate:2deg; margin-left:0 }
 [data-page="2"] .names { font-size:min(2.36cqw,5.35cqh); gap:min(1.8cqh,.85cqw) }
+[data-page="4"] .names { grid-area:2/2 }
+.punchline {
+  grid-area:3/1/4/-1;
+  justify-self:center;
+  margin-top:5cqh;
+  font:900 min(9.8cqw,17cqh)/1 var(--display);
+  letter-spacing:-.025em;
+  word-spacing:.14em;
+  white-space:nowrap;
+  color:var(--accent);
+  rotate:-2deg;
+  text-shadow:0 .045em var(--ink);
+  animation:drop .44s .76s cubic-bezier(.2,.85,.35,1.32) both;
+}
 .sticker { width:min(43cqw,85cqh); position:relative; aspect-ratio:1; display:grid; place-items:center }
 .sticker svg { width:100%; filter:drop-shadow(2px 10px 7px #0c09184d) }
 .sticker .star { position:absolute; width:22%; height:auto; aspect-ratio:1 }
@@ -306,7 +320,7 @@ footer { gap:20px; margin-top:1vh }
 #prev,#next { width:clamp(52px,4.5vw,72px) }
 @media (max-aspect-ratio: 1/1) {
   :root { --pad:clamp(16px,5vw,48px) }
-  main { padding-bottom:max(3vh,env(safe-area-inset-bottom),16px); min-height:500px }
+  main { padding-bottom:max(3vh,env(safe-area-inset-bottom),16px); min-height:480px }
   header { margin-top:2px }
   .brand { font-size:clamp(14px,3.5vw,26px) }
   .round { width:clamp(42px,9vw,54px) }
@@ -338,6 +352,8 @@ footer { gap:20px; margin-top:1vh }
   [data-page="6"] .copy h2 { font-size:min(13cqw,10cqh) }
   .names { margin-top:4.5cqh; font-size:min(6.5cqw,5cqh); gap:min(1.95cqh,3cqw) }
   [data-page="2"] .names { font-size:min(5.3cqw,4.18cqh); gap:1.46cqh; margin-top:3cqh }
+  [data-page="4"] .names { grid-area:3/1; margin-top:3cqh; font-size:min(6.5cqw,4.6cqh) }
+  .punchline { grid-area:4/1; font-size:min(12.2cqw,9.5cqh); margin-top:5cqh }
   .sticker { width:min(89cqw,49cqh); margin-top:3cqh }
   .end-links { gap:7cqw; margin-top:4cqh }
   .end-links .primary { gap:1em }
