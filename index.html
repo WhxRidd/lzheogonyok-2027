@@ -324,7 +324,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:.45em;m
 .picture.group-a{background-image:url("cast-a.jpg");background-size:201% 201%}
 .picture.group-b{background-image:url("cicada-cast.webp");background-size:201% 201%}
 .picture.group-c{background-image:url("cast-c.jpg");background-size:201% 201%}
-.picture.cat{background-image:url("cat.jpg")}
+.picture.cat{width:100%;height:100%;top:50%;background-image:url("pryanya.webp");background-position:50% 38%}
 .monitor:before{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(0deg,#02050ad9,transparent 26%,transparent 84%,#0003)}
 .stamp{position:absolute;top:1.07vw;right:1.08vw;display:flex;align-items:center;gap:.65em;padding:.31em .7em;background:#07080dce;
   z-index:1;font-size:clamp(11px,.94vw,24px);text-transform:uppercase;font-weight:840;letter-spacing:.045em}
@@ -431,6 +431,7 @@ h1.very-long{font-size:clamp(23px,2.68vw,68px)}
     .chat-body{font-size:clamp(14px,1.56vw,24px)}
     .scene{flex-direction:column;justify-content:space-between}
     .monitor{position:relative;width:100%;height:clamp(24vw,38svh,43vw)}
+    [data-mode=cat] .monitor{height:50vw}
     .frame,.frame:is([data-guest="1"],[data-guest="8"]){max-height:none;mask-image:linear-gradient(black 80%,transparent)}
     .picture{top:50%}
     .script{width:100%;margin:auto 0;padding:2vw 3.2vw 3vw;font-size:clamp(16px,2.1vw,32px)}
@@ -479,6 +480,7 @@ h1.very-long{font-size:clamp(23px,2.68vw,68px)}
   .scene{display:block}
   .monitor{width:100%;height:clamp(137px,46vw,365px);position:relative;display:block}
   [data-mode=intro] .monitor,.monitor:has([data-guest="5"],[data-guest="7"]){height:56vw}
+  [data-mode=cat] .monitor{height:min(91vw,520px)}
   .frame{mask-image:none;max-height:none}
   .picture{top:57%}
   .stamp{right:2.6vw;top:2.6vw;font-size:clamp(10px,2.7vw,15px)}
@@ -770,7 +772,7 @@ function actions(...buttons){
 function television(index,cast,time){
   const p=byId('picture');
   p.className='picture'; p.parentElement.dataset.guest=index;
-  p.style.backgroundPosition='center';
+  p.style.backgroundPosition='';
   if(index===13)p.classList.add('cat');
   else if(index>0){
     p.classList.add('group-'+['a','b','c'][Math.floor((index-1)/4)]);
@@ -1067,7 +1069,7 @@ function cat(){
   clearTimers();mode='cat';goal(target*2027/100,'Пряник','1 МЯУ');
   resetClip();
   music.play('purr.wav');
-  television(13,{guest:'Пряник',role:'Заслуженный мурчатель',alt:'Кот довольно мурчит в опущенный белый микрофон в гирляндах'},'04:27');
+  television(13,{guest:'Пряник',role:'Заслуженный мурчатель',alt:'Полосатый кот Пряник положил передние лапы на серый плед и смотрит в камеру'},'04:27');
   write({eyebrow:'Заказ от Дипа  •  Вне очереди',title:'АСМР от Пряника',
     credit:'Слышно, чат?',speech:'Заяц всё-таки уснул в 04:27. С первого раза правильно прочитал.\n\nМужики, пусть в новом году у вас почаще будет вот так спокойно и хорошо.'});
   chat('Заяц_офлайн','Пользователь покинул чат.');
