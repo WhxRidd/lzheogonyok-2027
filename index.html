@@ -546,7 +546,7 @@ h1.very-long{font-size:clamp(23px,2.68vw,68px)}
             <p id="speech">Дип, Дима, куранты скинули два косаря, чтобы вы поставили их ровно в полночь. До Нового года десять минут. Перед ними восемь донатов. Первый — от салата.</p>
             <div id="trackStatus" hidden>
               <span id="trackLoading">Загрузка трека…</span>
-              <span id="nowPlaying" hidden><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Трек в эфире</span>
+              <span id="nowPlaying" hidden><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="playingTitle"></span></span>
               <button type="button" id="retryTrack" hidden>Повторить загрузку трека</button>
             </div>
           </div>
@@ -732,13 +732,18 @@ volume.addEventListener('input',()=>{
   try{localStorage.setItem(volumeKey,volume.value)}catch{ /* Keep the level for this visit. */ }
 });
 
-function selectClip(src){
+function selectClip({clip,title}){
+  if(!clip || track.getAttribute('src')===clip)return;
+  byId('trackStatus').hidden=false;
+  byId('playingTitle').textContent='Играет «'+title+'»';
+  track.src=clip;
+  playClip();
+}
+function resetClip(){
   track.pause();
-  byId('trackStatus').hidden=!src;
-  if(src){
-    track.src=src;
-    playClip();
-  }else if(track.hasAttribute('src')){
+  byId('trackStatus').hidden=true;
+  byId('playingTitle').textContent='';
+  if(track.hasAttribute('src')){
     track.removeAttribute('src');
     track.load();
   }
@@ -809,8 +814,7 @@ function message(sender,speech,tip){
   byId('tipAmount').textContent=tip ? rubles(tip) : '';
   byId('speech').textContent=speech;
 }
-function write({title,eyebrow,credit='',sender='',tip,speech,style='',clip}){
-  selectClip(clip);
+function write({title,eyebrow,credit='',sender='',tip,speech,style=''}){
   byId('title').className=style;
   byId('title').textContent=title; byId('eyebrow').textContent=eyebrow;
   byId('credit').textContent=credit;byId('credit').hidden=!credit;
@@ -907,7 +911,7 @@ function announceTip({sender,tip,title}){
 }
 
 function start(){
-  mode='intro';clearTimers();stopConfetti();picks.length=0;
+  mode='intro';clearTimers();resetClip();stopConfetti();picks.length=0;
   byId('date').textContent='31 декабря 2026';
   television(0,intro,'23:50');goal(openingTotal,chimes.sender,chimes.tip);
   write({title:'Лжеогонёк',eyebrow:'',speech:intro.speech,style:'intro'});
@@ -918,11 +922,12 @@ function start(){
 function show(index){
   mode='order';
   const ep=episodes[index];
+  selectClip(ep);
   television(ep.img,ep,'23:'+(51+index));
   const total=episodes.slice(0,index+1).reduce((sum,order)=>sum+order.tip,openingTotal);
   goal(total,ep.sender,ep.tip);
   write({title:ep.title,eyebrow:'Донат '+(index+1)+'/'+episodes.length+'  •  '+ep.type,
-         credit:ep.credit,sender:ep.sender,tip:ep.tip,speech:ep.question,clip:ep.clip});
+         credit:ep.credit,sender:ep.sender,tip:ep.tip,speech:ep.question});
   announceTip(ep);
   chat(ep.chat,ep.line);
   actions(...ep.choices.map(([answer,reply,who,what],i)=>button(answer,()=>{
@@ -981,7 +986,7 @@ function chime(){
   strike();
 }
 function openRecap(){
-  clearTimers();track.pause();stopConfetti();
+  clearTimers();resetClip();stopConfetti();
   location.assign('recap.html');
 }
 function finale(){
