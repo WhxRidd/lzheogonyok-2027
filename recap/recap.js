@@ -91,12 +91,49 @@ const cover = slides.querySelector('.cover');
 const footer = document.querySelector('footer');
 const music = $('music');
 const sound = $('sound');
+const volume = $('volume');
 const play = $('play');
 const last = chapters.length - 1;
 let page = 0;
 let started = false;
 let paused = false;
-music.volume = .8;
+const volumeKey = 'lzheogonyok.recap.volume';
+let lastVolume = 80;
+let volumeGain;
+
+function setVolume(percent, remember = true) {
+  if (percent > 0) lastVolume = percent;
+  music.muted = percent === 0;
+  if (volumeGain) volumeGain.gain.value = percent / 100;
+  else {
+    try { music.volume = percent / 100; } catch { /* Try Web Audio on playback. */ }
+  }
+  volume.value = percent;
+  volume.style.setProperty('--fill', percent + '%');
+  volume.setAttribute('aria-valuetext', percent + '%');
+  $('volumeText').textContent = percent + '%';
+  if (remember) {
+    try {
+      localStorage.setItem(volumeKey, JSON.stringify({ level: lastVolume, muted: music.muted }));
+    } catch { /* Private storage may be disabled. */ }
+  }
+  refreshPlayer();
+}
+
+// Some mobile browsers keep HTMLMediaElement.volume fixed at 1.
+function prepareVolume() {
+  const level = volume.valueAsNumber / 100;
+  if (!volumeGain && Math.abs(music.volume - level) > .001 && window.AudioContext && location.protocol !== 'file:') {
+    try {
+      const context = new AudioContext();
+      const gain = context.createGain();
+      gain.gain.value = level;
+      context.createMediaElementSource(music).connect(gain).connect(context.destination);
+      volumeGain = gain;
+    } catch { /* Keep native playback available. */ }
+  }
+  if (volumeGain?.context.state === 'suspended') volumeGain.context.resume().catch(() => {});
+}
 
 const progress = chapters.map(({ label }, index) => {
   const button = document.createElement('button');
@@ -121,6 +158,7 @@ function refreshPlayer() {
 }
 
 function startAudio() {
+  prepareVolume();
   music.play().catch(error => {
     // Rapid navigation cancels play() on the previous source.
     if (error.name !== 'AbortError') refreshPlayer();
@@ -199,20 +237,25 @@ function go(index) {
 }
 
 for (const event of ['play', 'pause', 'volumechange', 'error']) music.addEventListener(event, refreshPlayer);
+volume.addEventListener('input', () => {
+  setVolume(volume.valueAsNumber);
+  if (started) prepareVolume();
+});
 play.addEventListener('click', () => {
   paused = !music.paused;
   if (paused) music.pause();
   else {
-    music.muted = false;
+    if (music.muted) setVolume(lastVolume);
     startAudio();
   }
 });
 sound.addEventListener('click', () => {
   if (!started) {
+    if (music.muted) setVolume(lastVolume);
     go(0);
     return;
   }
-  music.muted = !music.muted;
+  setVolume(music.muted ? lastVolume : 0);
   if (!music.muted && music.paused) {
     paused = false;
     startAudio();
@@ -224,6 +267,7 @@ $('open').addEventListener('click', () => go(1));
 $('next').addEventListener('click', () => go(page + 1));
 $('prev').addEventListener('click', () => go(page - 1));
 document.addEventListener('keydown', event => {
+  if (event.target === volume) return;
   if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
   if (event.key === 'ArrowRight') go(page + 1);
   else if (event.key === 'ArrowLeft') go(page - 1);
@@ -259,4 +303,11 @@ document.addEventListener('visibilitychange', () => {
 });
 window.addEventListener('pagehide', () => music.pause());
 progress[0].setAttribute('aria-current', 'step');
-refreshPlayer();
+try {
+  const saved = JSON.parse(localStorage.getItem(volumeKey));
+  if (Number.isInteger(saved?.level) && saved.level > 0 && saved.level <= 100) {
+    lastVolume = saved.level;
+    volume.value = saved.muted ? 0 : lastVolume;
+  }
+} catch { /* Use the default when storage is unavailable. */ }
+setVolume(volume.valueAsNumber, false);

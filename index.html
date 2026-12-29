@@ -10,8 +10,8 @@
   <meta property="og:title" content="Лжеогонёк · Распаковка 2026">
   <meta property="og:image" content="https://whxridd.github.io/lzheogonyok-2027/hosts.jpg">
   <link rel="preload" as="image" href="recap/ink.webp">
-  <link rel="stylesheet" href="recap/recap.css?v=2">
-  <script defer src="recap/recap.js?v=2"></script>
+  <link rel="stylesheet" href="recap/recap.css?v=3">
+  <script defer src="recap/recap.js?v=3"></script>
 </head>
 <body data-page="0" data-theme="ink">
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -53,7 +53,9 @@
       <a class="brand" href="./index.html" aria-label="Лжеогонёк, в начало">
         <svg aria-hidden="true"><use href="#flame"/></svg>ЛЖЕОГОНЁК
       </a>
-      <div class="tools">
+      <div class="tools" role="group" aria-label="Управление звуком">
+        <span id="volumeText" aria-hidden="true">80%</span>
+        <input type="range" id="volume" aria-label="Громкость музыки" min="0" max="100" step="1" value="80">
         <button class="round preview" id="sound" aria-label="Включить звук" title="Включить звук">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M3 9h4l5-4v14l-5-4H3Z" fill="currentColor" stroke="none"/>
