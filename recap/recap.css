@@ -322,11 +322,10 @@ h2 em { color:var(--accent); font-style:normal }
 .line { fill:none; stroke:var(--paper); stroke-width:8; stroke-linecap:round; stroke-dasharray:11 19 }
 .photo {
   position:absolute;
-  width:97%;
-  aspect-ratio:3/2;
+  width:91%;
+  height:auto;
   border:solid min(.7cqw,1.5cqh) var(--paper);
-  background:url(../cast-a.jpg) right top / 201% 201%;
-  transform:rotate(-7deg);
+  transform:rotate(-6deg);
   box-shadow:0 10px 18px #0d0a1766;
 }
 .burst { fill:var(--ink); transform-origin:50% 50%; animation:spin 75s linear infinite }

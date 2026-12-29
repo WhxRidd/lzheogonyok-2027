@@ -69,7 +69,10 @@ const illustrations = {
     <g class="pin" transform="translate(232 164) rotate(15 90 190)"><path d="M90 207Q11 124 11 83A79 79 0 1 1 169 83Q169 124 90 207Z"/><circle cx="90" cy="83" r="36"/></g>
     <use href="#spark" x="64" y="311" width="87" height="87"/>
   </svg>`,
-  forest: '<div class="record"></div><div class="photo"></div><svg class="star"><use href="#spark"/></svg>',
+  forest: `<div class="record"></div>
+    <img class="photo" src="recap/novosibirsk.webp" width="1080" height="931"
+      alt="Перформанс в Новосибирске. Артист в маске и красном венке под розовым светом сцены.">
+    <svg class="star" aria-hidden="true"><use href="#spark"/></svg>`,
   wall: `<svg viewBox="0 0 500 500">
     <path class="burst" d="M240 105 325 4 315 138 480 53 391 231 495 244 402 299 490 394 335 365 348 486 252 397 201 480 169 363 17 443 98 283 7 257 102 210 40 100 183 135 162 15Z"/>
     <use href="#bolt" x="115" y="67" width="260" height="367"/>
@@ -195,7 +198,7 @@ function chapterView({ intro, headline, note, list, art, punchline }) {
   } else {
     const sticker = document.createElement('div');
     sticker.className = 'sticker ' + art;
-    sticker.setAttribute('aria-hidden', 'true');
+    if (art !== 'forest') sticker.setAttribute('aria-hidden', 'true');
     sticker.innerHTML = illustrations[art];
     section.append(sticker);
   }
