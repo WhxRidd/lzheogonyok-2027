@@ -11,101 +11,12 @@
   <meta property="og:image" content="https://whxridd.github.io/lzheogonyok-2027/hosts.jpg">
   <link rel="preload" as="image" href="recap/ink.webp">
   <link rel="stylesheet" href="recap/recap.css?v=4">
-  <script defer src="crossfade.js"></script>
-  <script defer src="recap/recap.js?v=5"></script>
 </head>
 <body data-page="0" data-theme="ink">
-  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-    <defs>
-      <symbol id="arrow" viewBox="0 0 32 24">
-        <path d="M2 12h27M19 2l10 10-10 10"/>
-      </symbol>
-      <symbol id="spark" viewBox="0 0 100 100">
-        <path d="M43 1h14l-3 33L78 9l10 10-25 24 35-3v16l-34-3 26 24-11 11-24-25 3 35H42l3-35-24 27L10 79l26-25-35 4V41l35 3L9 21l11-11 25 25z"/>
-      </symbol>
-      <symbol id="flame" viewBox="0 0 44 48">
-        <path d="M16 46C0 41 0 26 10 15c-1 6 1 9 4 11C13 16 29 11 22 0c11 4 16 14 12 25 3-2 5-6 5-8 8 15-2 27-13 29 6-6 4-13-2-17 1 6-10 9-8 17Z"/>
-      </symbol>
-      <path id="outline-a" d="M163 125Q145 73 191 32C240-8 333 3 341 83L352 83 351 114 339 126Q345 163 328 196L359 204 399 241 425 278 96 278 125 240Q146 197 203 198L211 189 186 186 188 181 161 174 165 152 146 153 150 141Z"/>
-      <path id="outline-b" d="M193 466C174 464 151 426 155 377L156 361Q175 282 276 281C329 281 337 304 342 325L357 366Q374 373 373 409Q371 439 347 445L327 488 369 497Q398 504 428 558L89 558 126 516Q147 492 193 490Z"/>
-      <clipPath id="cut-a"><use href="#outline-a"/></clipPath>
-      <clipPath id="cut-b"><use href="#outline-b"/></clipPath>
-      <g id="deep">
-        <use href="#outline-a" stroke="#fff9eb" stroke-width="13" stroke-linejoin="round"/>
-        <image href="hosts.jpg" width="560" height="560" clip-path="url(#cut-a)"/>
-      </g>
-      <g id="dima">
-        <use href="#outline-b" stroke="#fff9eb" stroke-width="13" stroke-linejoin="round"/>
-        <image href="hosts.jpg" width="560" height="560" clip-path="url(#cut-b)"/>
-      </g>
-      <symbol id="duo" viewBox="0 0 600 600">
-        <g transform="translate(-122 104) rotate(-10 280 146) scale(1.12)"><use href="#deep"/></g>
-        <g transform="translate(686 -112) rotate(9 -252 427) scale(-1.12 1.12)"><use href="#dima"/></g>
-      </symbol>
-      <symbol id="bolt" viewBox="0 0 100 140">
-        <path d="M97 1 11 66 46 70 0 139 91 54 58 54Z"/>
-      </symbol>
-    </defs>
-  </svg>
-  <div class="backdrop" aria-hidden="true"></div>
-  <main>
-    <nav id="progress" aria-label="Страницы распаковки"></nav>
-    <header>
-      <a class="brand" href="./index.html" aria-label="Вернуться к началу стрима">
-        <svg aria-hidden="true"><use href="#flame"/></svg>ЛЖЕОГОНЁК
-      </a>
-      <div class="tools" role="group" aria-label="Управление звуком">
-        <span id="volumeText" aria-hidden="true">80%</span>
-        <input type="range" id="volume" aria-label="Громкость музыки" min="0" max="100" step="1" value="80">
-        <button class="round preview" id="sound" aria-label="Включить звук" title="Включить звук">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M3 9h4l5-4v14l-5-4H3Z" fill="currentColor" stroke="none"/>
-            <path class="waves" d="M15.5 8.5a5 5 0 0 1 0 7M18 5a9 9 0 0 1 0 14"/>
-            <path class="cross" d="m16 10 5 5m0-5-5 5"/>
-          </svg>
-        </button>
-      </div>
-    </header>
-    <div id="slides" aria-live="polite" aria-atomic="true">
-      <section class="cover">
-        <div class="cover-copy">
-          <p class="artists">DEEP-EX-SENSE <span>×</span> Лжедмитрий IV</p>
-          <h1>Итоги <strong>2026</strong></h1>
-        </div>
-        <div class="art" aria-hidden="true">
-          <div class="record"></div>
-          <svg class="puppets" viewBox="0 0 600 600"><use href="#duo"/></svg>
-          <svg class="star" viewBox="0 0 100 100"><use href="#spark"/></svg>
-          <svg class="bolt" viewBox="0 0 100 140"><use href="#bolt"/></svg>
-          <svg class="scribble" viewBox="0 0 500 110">
-            <path d="M22 84Q150 3 469 13 215 20 101 86 264 37 396 44 274 57 239 81"/>
-          </svg>
-        </div>
-        <button id="open" class="primary">Распаковать <svg aria-hidden="true"><use href="#arrow"/></svg></button>
-        <noscript>Для распаковки включите JavaScript.</noscript>
-      </section>
-    </div>
-    <footer hidden>
-      <div class="now">
-        <button id="play" class="round" aria-label="Пауза">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path class="play" d="M6 3 21 12 6 21Z"/>
-            <path class="pause" d="M5 4h5v16H5zm9 0h5v16h-5z"/>
-          </svg>
-        </button>
-        <div class="metadata"><strong id="track"></strong><span id="artist"></span></div>
-      </div>
-      <nav class="steps" aria-label="Листать страницы">
-        <button id="prev" class="round" aria-label="Назад"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
-        <span id="counter"></span>
-        <button id="next" class="round" aria-label="Дальше"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
-      </nav>
-    </footer>
-    <audio id="music" loop preload="none"></audio>
-  </main>
-  <dialog id="greetingPlayer" aria-label="Новогодние поздравления">
-    <form method="dialog"><button aria-label="Закрыть видео">Закрыть ×</button></form>
-    <video id="greetingClip" controls playsinline preload="none"></video>
-  </dialog>
+  <noscript>Для распаковки включите JavaScript.</noscript>
+  <audio id="music" loop preload="none"></audio>
+  <script src="crossfade.js"></script>
+  <script src="recap/recap.js?v=6"></script>
+  <script>mountRecap();</script>
 </body>
 </html>

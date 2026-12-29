@@ -206,7 +206,8 @@ FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 
 -->
-<style>
+<link id="recapStyle" rel="stylesheet" href="recap/recap.css?v=4" media="not all">
+<style id="streamStyle">
 @font-face {
   font-family:Lobster;src:url("lob-cyr.woff2") format("woff2");
   unicode-range:U+0400-045F,U+0490-0491,U+2116;
@@ -580,6 +581,7 @@ h1.very-long{font-size:clamp(23px,2.68vw,68px)}
 <audio id="trackClip" preload="auto" loop></audio>
 
 <script src="crossfade.js"></script>
+<script src="recap/recap.js?v=6"></script>
 <script>
 'use strict';
 const byId=id=>document.getElementById(id);
@@ -702,6 +704,7 @@ function clearTimers(){timeouts.forEach(clearTimeout);timeouts=[]}
 
 const volume=byId('streamVolume');
 const volumeKey='lzheogonyok.stream.volume';
+const bells=[];
 const music=new MusicCrossfade(byId('trackClip'),state=>{
   const id=state==='playing'?'nowPlaying':state==='loading'?'trackLoading':'retryTrack';
   for(const item of byId('trackStatus').children)item.hidden=item.id!==id;
@@ -715,6 +718,7 @@ function applyVolume(){
   byId('volumeText').textContent=text;
   volume.setAttribute('aria-valuetext',text);
   music.setVolume(volume.valueAsNumber/100);
+  for(const bell of bells)music.apply(bell);
 }
 applyVolume();
 volume.addEventListener('input',()=>{
@@ -734,7 +738,11 @@ function resetClip(){
   byId('playingTitle').textContent='';
 }
 byId('retryTrack').addEventListener('click',()=>music.play());
-window.addEventListener('pagehide',()=>music.pause());
+function stopStreamAudio(){
+  music.pause();
+  for(const bell of bells)bell.audio.pause();
+}
+window.addEventListener('pagehide',stopStreamAudio);
 function button(text, cb, style='primary', withIcon=false){
   const b=document.createElement('button');
   b.type='button'; b.className=style;
@@ -837,6 +845,7 @@ function post(name,line){
 }
 function toLatest(){
   const view=byId('log');
+  if(!view)return;
   view.scrollTop=innerWidth<=820 ? 0 : view.scrollHeight;
 }
 function chat(name,line){
@@ -914,20 +923,46 @@ function show(index){
 }
 function clock(){
   mode='clock';
+  music.pause();
+  byId('trackStatus').hidden=true;
+  // Buffer the first strike while the viewer reads the donation.
+  bellChannel();
   television(11,{guest:'Куранты',role:'Вне очереди • девятые',alt:'Золотые часы в короне устало держат красную телефонную трубку'},'23:59');
   latestDonor(chimes.sender,chimes.tip);
   write({eyebrow:'Последний донат',title:'Мужики, я следующий?',
     ...chimes,credit:'12 ударов • оригинал, без ремиксов',
     speech:'Я в пять вечера скинул два косаря, чтобы без очереди. Мне ответили «поставим в 00:00». Я только сейчас понял, что это был таймкод.'});
   chat('Пермское Бусти ОПГ','Шейх, добей полоску!');
-  actions(button('Отсчитать 12 ударов',chime,'primary',true),button('Сразу к двенадцатому',finale,'response'));
+  actions(button('Отсчитать 12 ударов',()=>chime(0),'primary',true),button('Сразу к двенадцатому',()=>chime(11),'response'));
 }
-function chime(){
-  mode='bells';clearTimers();ringing=0;
+function bellChannel(){
+  // Let each bell ring out over the next strike.
+  let bell=bells.find(b=>b.audio.paused);
+  if(!bell){
+    bell={audio:new Audio('bell.wav'),weight:.8};
+    bells.push(bell);
+    document.body.append(bell.audio);
+    music.apply(bell);
+  }
+  return bell;
+}
+function strikeBell(){
+  const bell=bellChannel();
+  music.prepare(bell);
+  bell.audio.currentTime=0;
+  bell.audio.play().catch(()=>{ /* The visual countdown can still finish. */ });
+}
+function chime(first){
+  mode='bells';clearTimers();ringing=first;
   write({eyebrow:'Куранты  •  Премьера',title:'Загадывайте!',speech:'Кто на «Фундаментале», без спойлеров. Остальные слушают год впервые.'});
   const row=byId('bellRow');row.hidden=false;
   row.replaceChildren(...Array.from({length:12},(_,i)=>{const b=document.createElement('i');b.textContent=i+1;return b}));
-  const skip=button('К двенадцатому удару',finale,'response');skip.id='skip';actions(skip);
+  const skip=button('К двенадцатому удару',()=>{
+    clearTimers();
+    ringing=11;
+    strike();
+  },'response');
+  skip.id='skip';actions(skip);
   const bits=[
     ['Куранты','Первый пошёл.'],
     ['Сельдь_MC',picks[3]?'Опять многослойно.':'А можно я на второй куплет?'],
@@ -945,20 +980,54 @@ function chime(){
   function strike(){
     if(mode!=='bells')return;
     const i=ringing++;
-    if(i)row.children[i-1].classList.remove('strike');
+    for(let n=0;n<i;n++){
+      row.children[n].classList.remove('strike');
+      row.children[n].classList.add('done');
+    }
     row.children[i].classList.add('strike','done');
+    strikeBell();
     chat(...bits[i]);
     if(i<11)schedule(strike,870);
-    else {goal(target,'Шейх',250);byId('clock').textContent='00:00';schedule(finale,800)}
+    else {
+      skip.hidden=true;
+      goal(target,'Шейх',250);byId('clock').textContent='00:00';
+      schedule(finale,2100);
+    }
   }
   strike();
 }
 function openRecap(){
-  clearTimers();resetClip();stopConfetti();
-  location.assign('recap.html');
+  if(mode==='recap')return;
+  mode='recap';clearTimers();stopConfetti();
+  window.removeEventListener('resize',toLatest);
+  window.removeEventListener('pagehide',stopStreamAudio);
+  // Keep the mixer and its audio elements alive across the change of view.
+  document.querySelector('.studio').remove();
+  fx.remove();
+  byId('streamStyle').disabled=true;
+  byId('recapStyle').media='all';
+  delete document.body.dataset.mode;
+  document.title='Итоги 2026 · Лжеогонёк';
+  document.querySelector('meta[name="theme-color"]').content='#0a1118';
+  document.querySelector('meta[name="viewport"]').content='width=device-width,initial-scale=1,viewport-fit=cover';
+  try{
+    history.pushState({recap:true},'',location.protocol==='file:'?'#recap':'recap.html');
+    window.addEventListener('popstate',()=>location.reload(),{once:true});
+  }catch{ /* Embedded browsers can restrict history changes. */ }
+  mountRecap(music);
+  scrollTo(0,0);
 }
 function finale(){
   clearTimers();mode='greeting';
+  for(const {audio} of bells){
+    audio.pause();
+    audio.remove();
+  }
+  bells.length=0;
+  if(music.current.audio.hasAttribute('src')){
+    byId('trackStatus').hidden=false;
+    music.play();
+  }
   goal(target,'Шейх',250);byId('date').textContent='1 января 2027';
   television(8,{guest:'ЛжеДипы и чат',role:'Дождались!',alt:'МС Цикада, заяц, привидение и мухомор встречают Новый год вместе'},'00:00');
   write({eyebrow:'DEEP-EX-SENSE  ✦  Лжедмитрий IV',title:'С Новым годом!',style:'final',
@@ -996,6 +1065,8 @@ function rap(){
 }
 function cat(){
   clearTimers();mode='cat';goal(target*2027/100,'Пряник','1 МЯУ');
+  resetClip();
+  music.play('purr.wav');
   television(13,{guest:'Пряник',role:'Заслуженный мурчатель',alt:'Кот довольно мурчит в опущенный белый микрофон в гирляндах'},'04:27');
   write({eyebrow:'Заказ от Дипа  •  Вне очереди',title:'АСМР от Пряника',
     credit:'Слышно, чат?',speech:'Заяц всё-таки уснул в 04:27. С первого раза правильно прочитал.\n\nМужики, пусть в новом году у вас почаще будет вот так спокойно и хорошо.'});
