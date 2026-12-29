@@ -350,14 +350,9 @@ h1.intro,h1.final{font:400 6.08vw/1.12 Lobster,Georgia,serif;letter-spacing:-.02
 h1.final{font-size:4.65vw}
 h1.very-long{font-size:clamp(23px,2.68vw,68px)}
 #credit{color:#b4c8cb;margin:-.35em 0 1.05em;font-weight:590}
-.donation,.chat-tip,#donor{position:relative}
-#trackStatus{margin-top:.75em;font-size:clamp(13px,1.04vw,26px);font-weight:780;line-height:1.3}
-#playDonation,#nowPlaying{display:flex;align-items:center;gap:.55em;padding:0;color:var(--gold)}
-.donation #playDonation::after,.tip-start{content:"";position:absolute;inset:0;padding:0}
-.donation #playDonation:hover::after,.tip-start:hover{box-shadow:inset 0 0 0 2px var(--gold);background:#ffbd6510}
-.donation #playDonation:focus-visible::after{outline:2px solid white;outline-offset:-3px}
-.clip-playing #playDonation,.clip-playing .tip-start,body:not(.clip-playing) #nowPlaying{display:none}
-#nowPlaying{color:var(--aqua)}
+#trackStatus{margin-top:.75em;font-size:clamp(13px,1.04vw,26px);font-weight:780;line-height:1.3;color:var(--aqua)}
+#nowPlaying{display:flex;align-items:center;gap:.55em}
+#retryTrack{padding:0;color:var(--gold);text-decoration:underline;text-underline-offset:.2em}
 .bars{display:flex;align-items:center;gap:.12em;height:1em}
 .bars i{width:.18em;height:100%;background:currentColor;animation:pulse .58s ease-in-out alternate infinite}
 .bars i:nth-child(2){height:65%;animation-delay:-.32s}
@@ -381,7 +376,6 @@ h1.very-long{font-size:clamp(23px,2.68vw,68px)}
 .chat-tip b{color:var(--gold)}
 .chat-tip strong{white-space:nowrap;color:#ffe2a5;font-weight:900}
 .chat-tip span{display:block;margin-top:.12em;font-size:.9em;font-weight:600}
-body:not(.clip-playing) .chat-tip:has(.tip-start) span::before{content:"";display:inline-block;margin-right:.45em;width:.66em;height:.76em;background:var(--gold);clip-path:polygon(0 0,100% 50%,0 100%)}
 [data-mode=intro] #speech{font-size:1.07em}
 #actions{display:flex;align-items:stretch;gap:.7em;margin-top:1.57vw;flex-wrap:wrap}
 #actions button{min-height:clamp(44px,3.8vw,95px);padding:.7em 1.2em;line-height:1.23;position:relative;font-size:clamp(14px,1.22vw,32px);font-weight:790;
@@ -551,8 +545,9 @@ body:not(.clip-playing) .chat-tip:has(.tip-start) span::before{content:"";displa
             </div>
             <p id="speech">Дип, Дима, куранты скинули два косаря, чтобы вы поставили их ровно в полночь. До Нового года десять минут. Перед ними восемь донатов. Первый — от салата.</p>
             <div id="trackStatus" hidden>
-              <button type="button" id="playDonation"><span class="triangle" aria-hidden="true"></span><span id="playLabel">Включить трек</span></button>
-              <span id="nowPlaying"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Трек в эфире</span>
+              <span id="trackLoading">Загрузка трека…</span>
+              <span id="nowPlaying" hidden><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Трек в эфире</span>
+              <button type="button" id="retryTrack" hidden>Повторить загрузку трека</button>
             </div>
           </div>
           <div id="bellRow" aria-hidden="true" hidden></div>
@@ -739,32 +734,33 @@ volume.addEventListener('input',()=>{
 
 function selectClip(src){
   track.pause();
-  document.querySelectorAll('.tip-start').forEach(b=>b.remove());
-  document.body.classList.remove('clip-playing');
   byId('trackStatus').hidden=!src;
-  byId('playLabel').textContent='Включить трек';
-  if(src)track.src=src;
-  else if(track.hasAttribute('src')){
+  if(src){
+    track.src=src;
+    playClip();
+  }else if(track.hasAttribute('src')){
     track.removeAttribute('src');
     track.load();
   }
 }
-function showPlayback(){
-  document.body.classList.toggle('clip-playing',!track.paused && !track.error);
-  if(track.error)byId('playLabel').textContent='Не загрузилось. Попробовать ещё раз';
+function showPlayback(id){
+  for(const item of byId('trackStatus').children)item.hidden=item.id!==id;
 }
 function playClip(){
-  if(!track.hasAttribute('src') || (!track.paused && !track.error))return;
+  const src=track.src;
+  showPlayback('trackLoading');
   applyVolume(true);
   if(track.error)track.load();
   track.play().catch(error=>{
-    if(error.name==='AbortError')return;
-    showPlayback();
-    byId('playLabel').textContent='Попробовать ещё раз';
+    if(track.src===src && error.name!=='AbortError')showPlayback('retryTrack');
   });
 }
-for(const event of ['playing','pause','error'])track.addEventListener(event,showPlayback);
-byId('playDonation').addEventListener('click',playClip);
+track.addEventListener('playing',()=>showPlayback('nowPlaying'));
+track.addEventListener('error',()=>showPlayback('retryTrack'));
+track.addEventListener('pause',()=>{
+  if(track.paused && track.hasAttribute('src'))showPlayback('retryTrack');
+});
+byId('retryTrack').addEventListener('click',playClip);
 window.addEventListener('pagehide',()=>track.pause());
 function button(text, cb, style='primary', withIcon=false){
   const b=document.createElement('button');
@@ -899,7 +895,7 @@ function goal(total,sender,tip){
   byId('gLabel').textContent=pct>=100?'Полоска удовлетворена!':'Удовлетворение полоски!';
   latestDonor(sender,tip);
 }
-function announceTip({sender,tip,title,clip}){
+function announceTip({sender,tip,title}){
   const entry=document.createElement('p'),name=document.createElement('b');
   const amount=document.createElement('strong'),caption=document.createElement('span');
   entry.className='chat-tip';
@@ -907,14 +903,6 @@ function announceTip({sender,tip,title,clip}){
   amount.textContent='+'+rubles(tip);
   caption.textContent=title;
   entry.append(name,' ',amount,caption);
-  if(clip){
-    for(const box of [entry,byId('donor')]){
-      const play=button('',playClip,'tip-start');
-      play.title='Включить трек «'+title+'»';
-      play.setAttribute('aria-label',play.title);
-      box.append(play);
-    }
-  }
   log.append(entry);
 }
 
@@ -939,7 +927,6 @@ function show(index){
   chat(ep.chat,ep.line);
   actions(...ep.choices.map(([answer,reply,who,what],i)=>button(answer,()=>{
     mode='reply';picks[index]=i;
-    if(ep.clip)playClip();
     message('',reply);
     if(index===2 && i===1){
       television(6,{guest:'Лжеель IV',role:'Кинопробы в «Ёлки 617»',alt:'Растерянная ёлка на съёмочной площадке'},'23:53');
