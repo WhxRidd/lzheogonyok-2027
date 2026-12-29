@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#041418">
 <title>Лжеогонёк 2027 • DEEP-EX-SENSE и Лжедмитрий IV</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="Куранты скинули два косаря вне очереди. А перед ними всё ещё восемь заказов. Новогодний эфир для ЛжеДипов.">
+<meta name="description" content="Куранты скинули два косаря вне очереди. А перед ними всё ещё восемь донатов. Новогодний эфир для ЛжеДипов.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ru_RU">
 <meta property="og:title" content="Лжеогонёк 2027">
@@ -333,8 +333,11 @@ header{display:flex;align-items:center;justify-content:space-between;gap:.45em;m
 .caption{position:absolute;z-index:1;bottom:1.65vw;right:1.4vw;display:flex;flex-direction:column;align-items:flex-end;text-align:right;
   text-shadow:0 .08em .23em #000;line-height:1.2;color:white;border-right:.22vw solid var(--aqua);padding:.18em .85em .22em 1.5em;
   background:linear-gradient(90deg,transparent,#040709da 21%);max-width:90%}
-#donor{display:block;align-content:center}
-#donor.rub:after{content:" RUB"}
+#donor{display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:0 .38em}
+#donor span{white-space:nowrap}
+#donor .sum{color:var(--gold)}
+#donor .rub:after{content:" RUB"}
+#donor.current-tip{font-size:clamp(12px,1.17vw,30px);line-height:1.12}
 #guest{font-size:clamp(17px,1.65vw,42px);font-weight:900;letter-spacing:-.03em}
 #role{font-size:clamp(12px,.99vw,26px);margin-top:.22em;color:#efefeb;font-weight:620}
 .script{position:relative;z-index:2;width:56%;padding:1.63vw .8vw 1.73vw 2.2vw;min-width:0}
@@ -349,6 +352,21 @@ h1.very-long{font-size:clamp(23px,2.68vw,68px)}
 #credit{color:#b4c8cb;margin:-.35em 0 1.05em;font-weight:590}
 #mail,.choices-picked{color:var(--gold);font-weight:770;display:flex;align-items:center;gap:.5em;margin:0 0 .46em}
 #speech{white-space:pre-line;text-wrap:pretty;letter-spacing:-.008em;line-height:1.43;color:#f5f8fa;font-weight:520}
+.donation{
+  padding:.72em .95em .82em;border-left:3px solid var(--gold);
+  background:linear-gradient(105deg,#372516e8,#1b1714db);
+  box-shadow:inset 0 0 0 1px #ffba6338;clip-path:polygon(0 0,calc(100% - .62em) 0,100% .62em,100% 100%,0 100%)
+}
+.donation #mail{font-size:1.06em;font-weight:900;letter-spacing:-.02em;gap:.4em;line-height:1.2}
+#mail svg{width:1.28em;height:1.28em;fill:var(--gold);stroke:none;filter:drop-shadow(0 0 .35em #ff9c3655)}
+#sender{min-width:0;overflow-wrap:anywhere}
+#tipAmount{margin-left:auto;white-space:nowrap;background:var(--gold);color:#251604;padding:.15em .48em;border-radius:.25em;font-weight:900}
+.fade .donation #mail{animation:tip-in .48s cubic-bezier(.24,.83,.34,1.2)}
+@keyframes tip-in{from{opacity:0;transform:translateY(-.45em) scale(.95)}}
+#log .chat-tip{padding:.42em .6em;border-left:3px solid var(--gold);background:#27190791;color:#ffe7c9;line-height:1.26}
+.chat-tip b{color:var(--gold)}
+.chat-tip strong{white-space:nowrap;color:#ffe2a5;font-weight:900}
+.chat-tip span{display:block;margin-top:.12em;font-size:.9em;font-weight:600}
 [data-mode=intro] #speech{font-size:1.07em}
 #actions{display:flex;align-items:stretch;gap:.7em;margin-top:1.57vw;flex-wrap:wrap}
 #actions button{min-height:clamp(44px,3.8vw,95px);padding:.7em 1.2em;line-height:1.23;position:relative;font-size:clamp(14px,1.22vw,32px);font-weight:790;
@@ -430,7 +448,10 @@ h1.very-long{font-size:clamp(23px,2.68vw,68px)}
   #goal{width:51%}
   .donor{margin:0;width:47%;transform:none}
   #donor,.track{font-size:clamp(11.5px,3.18vw,20px);height:7vw;min-height:26px;padding:0}
-  #donor.rub:after{content:" ₽"}
+  #donor .rub:after{content:" ₽"}
+  #donor.current-tip{font-size:clamp(10px,2.9vw,17px);height:auto;min-height:max(31px,7vw);line-height:1.15}
+  .donation{padding:.72em .78em}
+  .donation #mail{font-size:clamp(13px,3.75vw,20px)}
   .amount{font-size:clamp(11px,3.18vw,20px)}
   .scale,#gLabel{display:none}
   .chat{grid-area:chat;margin:0 1vw;min-height:clamp(240px,66vw,340px)}
@@ -489,7 +510,7 @@ h1.very-long{font-size:clamp(23px,2.68vw,68px)}
   </div>
   <section class="stage" aria-label="Новогоднее шоу">
     <header>
-      <strong class="orders">Заказы только за 5К <span>(вне очереди)</span></strong>
+      <strong class="orders">Донаты от 5К <span>— вне очереди</span></strong>
       <button type="button" class="toggle" id="sound" aria-label="Звук" aria-pressed="true">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor" stroke="none"/><path class="waves" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9.3 9.3 0 0 1 0 13"/><path class="muted" d="m16 10 5 5m0-5-5 5"/></svg>
         <span id="soundText">Звук вкл.</span>
@@ -506,8 +527,13 @@ h1.very-long{font-size:clamp(23px,2.68vw,68px)}
           <div class="eyebrow" id="eyebrow">DEEP-EX-SENSE <span>✦</span> Лжедмитрий IV</div>
           <h1 class="intro" id="title">Лжеогонёк</h1>
           <p id="credit" hidden></p>
-          <div id="mail" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20v14H2zm1 1 9 7 9-7"/></svg><span id="sender"></span></div>
-          <p id="speech">Дип, Дима, куранты скинули два косаря, чтобы вы поставили их ровно в полночь. До Нового года десять минут. Перед ними восемь заказов. Первый — салат.</p>
+          <div id="message">
+            <div id="mail" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.5 3.1 12.8C-2.8 6.5 5.9-1 12 5.4 18.1-1 26.8 6.5 20.9 12.8Z"/></svg>
+              <span id="sender"></span><strong id="tipAmount"></strong>
+            </div>
+            <p id="speech">Дип, Дима, куранты скинули два косаря, чтобы вы поставили их ровно в полночь. До Нового года десять минут. Перед ними восемь донатов. Первый — от салата.</p>
+          </div>
           <div id="bellRow" aria-hidden="true" hidden></div>
         </div>
         <div id="actions"></div>
@@ -549,7 +575,7 @@ const episodes = [
     img:9, type:'Заявка с кухни', title:'Плотнейший салат',
     guest:'МС Оливье', role:'Состав менялся 12 раз',
     alt:'Из хрустальной миски выглядывает оливье. Ложка стоит вертикально.',
-    sender:'Оливье_без_горошка',
+    sender:'Оливье_без_горошка', tip:500,
     question:'Дип, ты написал «Всем плотнейший салат!». Я думал, это рецепт. У меня теперь в оливье ложка стоит. Я перевернул таз. Она висит.',
     chat:'Куранты', line:'Я за салатом занимал.',
     choices:[
@@ -562,7 +588,7 @@ const episodes = [
     credit:'Лжедмитрий IV, ТЕППО, DEEP-EX-SENSE',
     guest:'ВИА «Простыни»', role:'Три тенора • одна стирка',
     alt:'Три привидения с микрофоном в наушниках и золотых цепях',
-    sender:'Первое_января',
+    sender:'Первое_января', tip:2027,
     question:'Я второго января не смог найти свою куртку. Вы второго января выпустили трек ВТРОЁМ. Как вы вообще друг друга нашли?',
     chat:'Куранты', line:'Я всё ещё за салатом.',
     choices:[
@@ -575,7 +601,7 @@ const episodes = [
     credit:'Лжедмитрий IV и DEEP-EX-SENSE',
     guest:'Мухомор Максим', role:'Единственный свидетель',
     alt:'Лесной мухомор с комиксом в руках',
-    sender:'Украли_Димона',
+    sender:'Украли_Димона', tip:616,
     question:'Дип, у нас опять украли Димона. Нашёл в лесу под ёлкой здоровый мешок. Изнутри просят не спойлерить альбом. Развязывать?',
     chat:'Дед_Мороз', line:'Ну вы же сами заказали.',
     choices:[
@@ -588,7 +614,7 @@ const episodes = [
     credit:'Lodoss и DEEP-EX-SENSE',
     guest:'Сельдь MC', role:'Участница шоу «Голос» под шубой',
     alt:'Селёдка под шубой в наушниках поёт в микрофон',
-    sender:'Сельдь_MC',
+    sender:'Сельдь_MC', tip:1250,
     question:'Я попросила добавить меня на фит с Дипом и Лодоссом. Меня добавили в салат. Можно мне хотя бы один куплет?',
     chat:'Оливье_без_горошка', line:'Тут и так с составом беда.',
     choices:[
@@ -601,7 +627,7 @@ const episodes = [
     credit:'Лжедмитрий IV, DEEP-EX-SENSE, Сны Саламандры',
     guest:'Заяц', role:'Бодрствует с 14 августа',
     alt:'Заяц в ночном колпаке с красными от бессонницы глазами',
-    sender:'Заяц_онлайн',
+    sender:'Заяц_онлайн', tip:427,
     question:'Поставил ваш трек на ночь. Рядом с названием было написано «04:27». Я думал, это во сколько я усну.',
     chat:'Модератор', line:'Пользователь в чате 139 дней подряд.',
     choices:[
@@ -614,7 +640,7 @@ const episodes = [
     credit:'DEEP-EX-SENSE',
     guest:'МС Мандарин', role:'Прямое включение из сугроба',
     alt:'Мандарин в гавайской рубашке и очках загорает на снегу',
-    sender:'Календарь_Дипа',
+    sender:'Календарь_Дипа', tip:2001,
     question:'Дип выпустил «Песнь о лете» в сентябре. Я по его календарю сейчас в отпуске. Сланцы вмёрзли в Байкал. Когда у нас Новый год?',
     chat:'Куранты', line:'Подписываюсь под вопросом.',
     choices:[
@@ -627,7 +653,7 @@ const episodes = [
     credit:'Лжедмитрий IV и DieSenpai в студии',
     guest:'Чайник', role:'Не чайные церемонии',
     alt:'Кипящий чайник в наушниках за микшерным пультом',
-    sender:'Чайник_закипел',
+    sender:'Чайник_закипел', tip:3000,
     question:'Видел на Бусти, как вы делаете биты из белого шума. Мужики, я у вас на кухне с 2014 года этот звук делаю. Где моё имя в титрах?',
     chat:'Звукорежиссёр', line:'Кто опять включил вторую конфорку?',
     choices:[
@@ -640,7 +666,7 @@ const episodes = [
     credit:'То, что не вошло в ролик RESONANCE',
     guest:'МС Мандарин', role:'Впервые задумался о происхождении',
     alt:'Растроганный мандарин в золотой бабочке держит звезду',
-    sender:'Личное от ведущего',
+    sender:'МС_Мандарин', tip:179,
     question:'Дип, ты сказал, что если нейросеткой искренне, ради мема и без монетизации, то можно. Я вроде по всем пунктам прохожу. Кроме одного…',
     chat:'Касса_самообслуживания', line:'Положите ведущего на весы.',
     choices:[
@@ -728,15 +754,18 @@ function television(index,cast,time){
   byId('clock').textContent=time;
   byId('mode').textContent=mode==='cat'?'АСМР':'Эфир';
 }
-function message(sender,speech){
+const rubles = value => value.toLocaleString('ru-RU') + ' ₽';
+function message(sender,speech,tip){
+  byId('message').classList.toggle('donation',Boolean(sender));
   byId('mail').hidden=!sender;byId('sender').textContent=sender;
+  byId('tipAmount').textContent=tip ? rubles(tip) : '';
   byId('speech').textContent=speech;
 }
-function write({title,eyebrow,credit='',sender='',speech,style=''}){
+function write({title,eyebrow,credit='',sender='',tip,speech,style=''}){
   byId('title').className=style;
   byId('title').textContent=title; byId('eyebrow').textContent=eyebrow;
   byId('credit').textContent=credit;byId('credit').hidden=!credit;
-  message(sender,speech);byId('bellRow').hidden=true;
+  message(sender,speech,tip);byId('bellRow').hidden=true;
 }
 const audience=[
   ['Второе_января','Я утром досмотрю'],
@@ -762,13 +791,15 @@ const audience=[
   ['Пермский_шейх','Там вне очереди уже за 5к 👀'],
   ['Куранты','Когда я скидывал, было два'],
   ['Лесная хтонь','Мы всем лесом смотрим 🌲'],
+  ['МиЦеКоконФМ','подождите, я записываю!'],
   ['МС_Оливье','']
 ];
 const patrons={
   'Пряник':[0,2],'Иркутск':[1,1],'Заяц_онлайн':[4,3],'Лжеель_IV':[0,0],
   'Куранты':[2,4],'МС_Оливье':[5,1],'Пермский_шейх':[3,2],'Звук':[1,0],
   'Фундаментал':[0,3],'Первое_января':[2,0],'Модератор':[5,5],
-  'Оливье_без_горошка':[5,1],'Шеф_повар':[3,4],'Лесная хтонь':[5,0]
+  'Оливье_без_горошка':[5,1],'Шеф_повар':[3,4],'Лесная хтонь':[5,0],
+  'МиЦеКоконФМ':[4,3]
 };
 const tags=['★','♛','1ˢᵗ','◆','✦','✓'];
 const log=byId('history');
@@ -796,25 +827,40 @@ function chat(name,line){
 }
 document.fonts.ready.then(toLatest);
 addEventListener('resize',toLatest);
-function goal(value){
-  const pct=value??59;
+const target=25000, openingTotal=14750;
+const chimes={sender:'Куранты',tip:2000};
+function latestDonor(sender,tip){
+  const box=byId('donor'),name=document.createElement('span'),sum=document.createElement('span');
+  name.textContent=sender;
+  sum.className=typeof tip==='number'?'sum rub':'sum';
+  sum.textContent=tip.toLocaleString('ru-RU');
+  box.classList.toggle('current-tip',mode==='order');
+  box.replaceChildren(name,' ',sum);
+}
+function goal(total,sender,tip){
+  const pct=Math.round(total*100/target);
   byId('goal').classList.toggle('over',pct>=100);
   byId('percent').textContent=pct+'%';
-  byId('amount').textContent=(pct*250).toLocaleString('ru-RU');
-  byId('bar').style.width=Math.min(100,pct)+'%';
+  byId('amount').textContent=total.toLocaleString('ru-RU');
+  byId('bar').style.width=Math.min(100,total*100/target)+'%';
   byId('gLabel').textContent=pct>=100?'Полоска удовлетворена!':'Удовлетворение полоски!';
-  const donor= pct>=2027?'Пряник — 1 МЯУ':pct>=144?'МС Пряник — 11 000 RUB':
-    pct>=100?'Шейх — 250 RUB':pct<=59?'Куранты — 2 000 RUB':
-    ['Байкал','Простыни','Дед Мороз','Сельдь МС','Заяц','Иркутск','Чайник','Шейх'][(pct-64)/5]+' — 1 250 RUB';
-  const box=byId('donor');
-  box.textContent=donor.replace(/ RUB$/,'');
-  box.classList.toggle('rub',donor.endsWith('RUB'));
+  latestDonor(sender,tip);
+}
+function announceTip({sender,tip,title}){
+  const entry=document.createElement('p'),name=document.createElement('b');
+  const amount=document.createElement('strong'),caption=document.createElement('span');
+  entry.className='chat-tip';
+  name.textContent=sender;
+  amount.textContent='+'+rubles(tip);
+  caption.textContent=title;
+  entry.append(name,' ',amount,caption);
+  log.append(entry);
 }
 
 function start(){
   mode='intro'; clearTimers();quiet();stopConfetti();picks.length=0;
   byId('date').textContent='31 декабря 2026';
-  television(0,intro,'23:50');goal(null);
+  television(0,intro,'23:50');goal(openingTotal,chimes.sender,chimes.tip);
   write({title:'Лжеогонёк',eyebrow:'',speech:intro.speech,style:'intro'});
   byId('eyebrow').innerHTML=intro.eyebrow;
   chat('',intro.footer);
@@ -824,14 +870,15 @@ function show(index){
   mode='order';
   const ep=episodes[index];
   television(ep.img,ep,'23:'+(51+index));
-  goal(59+index*5);
-  write({title:ep.title,eyebrow:'Заказ '+(index+1)+'/8  •  '+ep.type,
-         credit:ep.credit,sender:ep.sender,speech:ep.question});
+  const total=episodes.slice(0,index+1).reduce((sum,order)=>sum+order.tip,openingTotal);
+  goal(total,ep.sender,ep.tip);
+  write({title:ep.title,eyebrow:'Донат '+(index+1)+'/'+episodes.length+'  •  '+ep.type,
+         credit:ep.credit,sender:ep.sender,tip:ep.tip,speech:ep.question});
+  announceTip(ep);
   chat(ep.chat,ep.line);
   actions(...ep.choices.map(([answer,reply,who,what],i)=>button(answer,()=>{
     mode='reply';picks[index]=i;
     play('claps');
-    goal(64+index*5);
     message('',reply);
     if(index===2 && i===1){
       television(6,{guest:'Лжеель IV',role:'Кинопробы в «Ёлки 617»',alt:'Растерянная ёлка на съёмочной площадке'},'23:53');
@@ -841,14 +888,15 @@ function show(index){
     byId('speech').prepend(label);
     chat(who,what);
     const last=index===episodes.length-1;
-    actions(button(last?'А где куранты?':'Следующий заказ',last?clock:()=>show(index+1),'primary',true));
+    actions(button(last?'А где куранты?':'Следующий донат',last?clock:()=>show(index+1),'primary',true));
   },'response')));
 }
 function clock(){
   mode='clock';quiet();
   television(11,{guest:'Куранты',role:'Вне очереди • девятые',alt:'Золотые часы в короне устало держат красную телефонную трубку'},'23:59');
-  write({eyebrow:'Последний заказ  •  2 000 ₽',title:'Мужики, я следующий?',
-    sender:'Куранты',credit:'12 ударов • оригинал, без ремиксов',
+  latestDonor(chimes.sender,chimes.tip);
+  write({eyebrow:'Последний донат',title:'Мужики, я следующий?',
+    ...chimes,credit:'12 ударов • оригинал, без ремиксов',
     speech:'Я в пять вечера скинул два косаря, чтобы без очереди. Мне ответили «поставим в 00:00». Я только сейчас понял, что это был таймкод.'});
   chat('Пермское Бусти ОПГ','Шейх, добей полоску!');
   actions(button('Слушать все 12 ударов',chime,'primary',true),button('Сразу к двенадцатому',()=>finale(true),'response'));
@@ -880,7 +928,7 @@ function chime(){
     row.children[i].classList.add('strike','done');
     play('bell');chat(...bits[i]);
     if(i<11)schedule(strike,870);
-    else {goal(100);byId('clock').textContent='00:00';schedule(()=>finale(false),800)}
+    else {goal(target,'Шейх',250);byId('clock').textContent='00:00';schedule(()=>finale(false),800)}
   }
   strike();
 }
@@ -891,7 +939,7 @@ function openRecap(){
 function finale(skip){
   clearTimers();mode='greeting';
   if(skip)play('bell');
-  goal(100);byId('date').textContent='1 января 2027';
+  goal(target,'Шейх',250);byId('date').textContent='1 января 2027';
   television(8,{guest:'ЛжеДипы и чат',role:'Дождались!',alt:'Мандарин, заяц, привидение и мухомор встречают Новый год вместе'},'00:00');
   write({eyebrow:'DEEP-EX-SENSE  ✦  Лжедмитрий IV',title:'С Новым годом!',style:'final',
     speech:'Дип, Дима, спасибо за вашу музыку и за вечера, когда заходишь на стрим на пять минут, а уходишь уже утром.\n\nЖелаю вам в 2027-м на концерте опустить микрофоны и услышать, как весь зал до последнего слова дочитывает за вас. Обнял обоих!'});
@@ -900,7 +948,7 @@ function finale(skip){
   play('theme',true);celebrate();
 }
 function battle(){
-  mode='battle';stopConfetti();goal(144);
+  mode='battle';stopConfetti();goal(target+11000,'МС Пряник',11000);
   television(12,{guest:'МС Пряник',role:'Тульский • вызван по ошибке',alt:'Надкушенный пряничный человечек в золотых цепях на рэп-баттле'},'00:01');
   write({eyebrow:'Попытка сократить стрим  •  Дубль 49',title:'Пряникозавершение',style:'very-long',
     credit:'Баттл за микрофон • МС Пряник против Пряника',speech:''});
@@ -927,7 +975,7 @@ function rap(){
   [2350,5090,7920,10500].forEach((ms,i)=>schedule(()=>highlight(i+1),ms));
 }
 function cat(){
-  clearTimers();mode='cat';goal(2027);
+  clearTimers();mode='cat';goal(target*2027/100,'Пряник','1 МЯУ');
   television(13,{guest:'Пряник',role:'Заслуженный мурчатель',alt:'Кот довольно мурчит в опущенный белый микрофон в гирляндах'},'04:27');
   write({eyebrow:'Заказ от Дипа  •  Вне очереди',title:'АСМР от Пряника',
     credit:'Слышно, чат?',speech:'Заяц всё-таки уснул в 04:27. С первого раза правильно прочитал.\n\nМужики, пусть в новом году у вас почаще будет вот так спокойно и хорошо.'});
