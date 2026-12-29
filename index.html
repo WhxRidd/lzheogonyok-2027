@@ -673,6 +673,7 @@ const episodes = [
     sender:'Чайник_закипел', tip:3000,
     question:'Видел на Бусти, как вы делаете биты из белого шума. Мужики, я у вас на кухне с 2014 года этот звук делаю. Где моё имя в титрах?',
     chat:'Звукорежиссёр', line:'Кто опять включил вторую конфорку?',
+    reaction:['Лесная хтонь','ШУУУУУУУУУУММММ'],
     choices:[
       ['Накинуть на дисторшн белый шум','Чайник засвистел точно в тон. Кто-то попросил скинуть минус. Дима молча выключил газ.','DieSenpai_на_кухне','Кипяток оставь отдельной дорожкой.'],
       ['Попросить скинуть исходники','Скинул. Два литра. По ноутбуку уже пошли отдельные дорожки.','Чайник_закипел','Там в конце ещё капа есть.']
@@ -909,6 +910,7 @@ function show(index){
          credit:ep.credit,sender:ep.sender,tip:ep.tip,speech:ep.question});
   announceTip(ep);
   chat(ep.chat,ep.line);
+  if(ep.reaction)chat(...ep.reaction);
   actions(...ep.choices.map(([answer,reply,who,what],i)=>button(answer,()=>{
     mode='reply';picks[index]=i;
     message('',reply);
