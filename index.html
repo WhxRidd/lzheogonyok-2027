@@ -309,12 +309,12 @@ button:focus-visible,#log:focus-visible{outline:2px solid #fff;outline-offset:-4
 header{display:flex;align-items:center;justify-content:space-between;gap:.45em;min-height:3.47vw;padding:.3vw 1.05vw .3vw 1.43vw;
   border-bottom:1px solid #ffffff16;background:linear-gradient(100deg,#080a0e 15%,#101418 85%,#090d0f)}
 .orders{font-size:clamp(13px,1.42vw,36px);font-weight:900;text-transform:uppercase;letter-spacing:-.02em;color:#ff3931;line-height:1.12;text-shadow:0 1px 0 #450101,0 0 .58em #ff120737}
-.toggle{display:flex;align-items:center;justify-content:center;gap:.45em;padding:.35em;min-width:7.85em;min-height:32px;white-space:nowrap;
-  font-size:clamp(12.5px,1vw,26px);font-weight:700}
-.toggle svg{width:1.62em;height:1.62em;color:var(--aqua)}
-.toggle[aria-pressed=true] .muted,.toggle[aria-pressed=false] .waves{display:none}
-.toggle[aria-pressed=false] svg{color:#faa}
-.toggle:hover{color:var(--aqua)}
+.volume{display:flex;align-items:center;gap:.52em;flex:none;width:clamp(158px,15vw,370px);
+  font-size:clamp(12.5px,1vw,26px);font-weight:750;font-variant-numeric:tabular-nums}
+.volume svg{width:1.55em;height:1.55em;color:var(--aqua)}
+.volume span{min-width:3em;text-align:right}
+#streamVolume{flex:1;min-width:0;width:100%;height:32px;margin:0;cursor:pointer;accent-color:var(--aqua)}
+#streamVolume:focus-visible{outline:2px solid var(--aqua);outline-offset:-1px}
 .scene{display:flex;align-items:center;flex:1;position:relative;min-height:29.8vw;background:radial-gradient(ellipse at 29% 42%,#09242985,transparent 58%)}
 .monitor{position:absolute;inset:0 0 0 auto;width:51.5%;display:grid;align-items:center;justify-items:stretch;overflow:hidden}
 .frame{width:100%;height:100%;max-height:39vw;container-type:size;position:relative;overflow:hidden;
@@ -350,24 +350,20 @@ h1.intro,h1.final{font:400 6.08vw/1.12 Lobster,Georgia,serif;letter-spacing:-.02
 h1.final{font-size:4.65vw}
 h1.very-long{font-size:clamp(23px,2.68vw,68px)}
 #credit{color:#b4c8cb;margin:-.35em 0 1.05em;font-weight:590}
-#trackPlayer{
-  display:flex;align-items:center;gap:.85em;margin:-.5em 0 .85em;
-  font-size:clamp(12px,1.04vw,24px);font-weight:750;line-height:1.25;
-}
-#trackToggle{display:flex;align-items:center;gap:.55em;padding:0;min-height:38px;color:var(--aqua);white-space:nowrap}
-#trackToggle svg{width:2.3em;height:2.3em;padding:.56em;color:var(--ink);background:var(--aqua);border-radius:50%;stroke:none;fill:currentColor}
-#trackToggle:hover svg{background:white}
-#trackToggle .pause-icon,#trackToggle.playing .play-icon{display:none}
-#trackToggle.playing .pause-icon{display:block}
-#trackSeek{
-  appearance:none;-webkit-appearance:none;flex:1;min-width:0;width:100%;height:34px;margin:0;cursor:pointer;
-  background:linear-gradient(to right,var(--aqua) var(--position,0%),#ffffff47 var(--position,0%)) center / 100% 4px no-repeat;
-}
-#trackSeek:focus-visible{outline:2px solid white;outline-offset:2px}
-#trackSeek::-webkit-slider-thumb{appearance:none;width:12px;height:12px;border-radius:50%;background:var(--aqua)}
-#trackSeek::-moz-range-thumb{width:12px;height:12px;border:none;border-radius:50%;background:var(--aqua)}
-#trackTime{color:#c4e3e2;white-space:nowrap;font-variant-numeric:tabular-nums}
-#trackError{color:var(--gold)}
+.donation,.chat-tip,#donor{position:relative}
+#trackStatus{margin-top:.75em;font-size:clamp(13px,1.04vw,26px);font-weight:780;line-height:1.3}
+#playDonation,#nowPlaying{display:flex;align-items:center;gap:.55em;padding:0;color:var(--gold)}
+.donation #playDonation::after,.tip-start{content:"";position:absolute;inset:0;padding:0}
+.donation #playDonation:hover::after,.tip-start:hover{box-shadow:inset 0 0 0 2px var(--gold);background:#ffbd6510}
+.donation #playDonation:focus-visible::after{outline:2px solid white;outline-offset:-3px}
+.clip-playing #playDonation,.clip-playing .tip-start,body:not(.clip-playing) #nowPlaying{display:none}
+#nowPlaying{color:var(--aqua)}
+.bars{display:flex;align-items:center;gap:.12em;height:1em}
+.bars i{width:.18em;height:100%;background:currentColor;animation:pulse .58s ease-in-out alternate infinite}
+.bars i:nth-child(2){height:65%;animation-delay:-.32s}
+.bars i:nth-child(3){height:88%;animation-delay:-.18s}
+.bars i:nth-child(4){height:55%;animation-delay:-.42s}
+@keyframes pulse{to{transform:scaleY(.3)}}
 #mail,.choices-picked{color:var(--gold);font-weight:770;display:flex;align-items:center;gap:.5em;margin:0 0 .46em}
 #speech{white-space:pre-line;text-wrap:pretty;letter-spacing:-.008em;line-height:1.43;color:#f5f8fa;font-weight:520}
 .donation{
@@ -385,6 +381,7 @@ h1.very-long{font-size:clamp(23px,2.68vw,68px)}
 .chat-tip b{color:var(--gold)}
 .chat-tip strong{white-space:nowrap;color:#ffe2a5;font-weight:900}
 .chat-tip span{display:block;margin-top:.12em;font-size:.9em;font-weight:600}
+body:not(.clip-playing) .chat-tip:has(.tip-start) span::before{content:"";display:inline-block;margin-right:.45em;width:.66em;height:.76em;background:var(--gold);clip-path:polygon(0 0,100% 50%,0 100%)}
 [data-mode=intro] #speech{font-size:1.07em}
 #actions{display:flex;align-items:stretch;gap:.7em;margin-top:1.57vw;flex-wrap:wrap}
 #actions button{min-height:clamp(44px,3.8vw,95px);padding:.7em 1.2em;line-height:1.23;position:relative;font-size:clamp(14px,1.22vw,32px);font-weight:790;
@@ -482,7 +479,8 @@ h1.very-long{font-size:clamp(23px,2.68vw,68px)}
   .stage{margin:0 1vw}
   header{min-height:41px;padding:.1vw 1.37vw .1vw 2.6vw}
   .orders{font-size:clamp(11px,2.95vw,17px);letter-spacing:-.03em}
-  .toggle{font-size:clamp(11px,2.97vw,15px);padding:.4em .25em;gap:.3em;min-width:0;min-height:39px}
+  .volume{width:clamp(126px,36vw,200px);font-size:clamp(11px,2.97vw,15px);gap:.4em}
+  #streamVolume{height:39px}
   .scene{display:block}
   .monitor{width:100%;height:clamp(137px,46vw,365px);position:relative;display:block}
   .frame{mask-image:none;max-height:none}
@@ -529,10 +527,11 @@ h1.very-long{font-size:clamp(23px,2.68vw,68px)}
   <section class="stage" aria-label="Новогоднее шоу">
     <header>
       <strong class="orders">Донаты от 5К <span>— вне очереди</span></strong>
-      <button type="button" class="toggle" id="sound" aria-label="Звук" aria-pressed="true">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor" stroke="none"/><path class="waves" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9.3 9.3 0 0 1 0 13"/><path class="muted" d="m16 10 5 5m0-5-5 5"/></svg>
-        <span id="soundText">Звук вкл.</span>
-      </button>
+      <div class="volume">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9.3 9.3 0 0 1 0 13"/></svg>
+        <input type="range" id="streamVolume" min="1" max="100" value="80" aria-label="Громкость музыки">
+        <span id="volumeText" aria-hidden="true">80%</span>
+      </div>
     </header>
     <div class="scene">
       <div class="monitor">
@@ -545,24 +544,16 @@ h1.very-long{font-size:clamp(23px,2.68vw,68px)}
           <div class="eyebrow" id="eyebrow">DEEP-EX-SENSE <span>✦</span> Лжедмитрий IV</div>
           <h1 class="intro" id="title">Лжеогонёк</h1>
           <p id="credit" hidden></p>
-          <div id="trackPlayer" role="group" aria-label="Фрагмент трека" hidden>
-            <button type="button" id="trackToggle">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path class="play-icon" d="M5 2 22 12 5 22Z"/>
-                <path class="pause-icon" d="M4 3h6v18H4zm10 0h6v18h-6z"/>
-              </svg>
-              <span id="trackLabel">Слушать</span>
-            </button>
-            <input type="range" id="trackSeek" min="0" max="16" step=".1" value="0" aria-label="Позиция в треке">
-            <span id="trackTime" aria-hidden="true"></span>
-            <span id="trackError" hidden>Трек не загрузился</span>
-          </div>
           <div id="message">
             <div id="mail" hidden>
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.5 3.1 12.8C-2.8 6.5 5.9-1 12 5.4 18.1-1 26.8 6.5 20.9 12.8Z"/></svg>
               <span id="sender"></span><strong id="tipAmount"></strong>
             </div>
             <p id="speech">Дип, Дима, куранты скинули два косаря, чтобы вы поставили их ровно в полночь. До Нового года десять минут. Перед ними восемь донатов. Первый — от салата.</p>
+            <div id="trackStatus" hidden>
+              <button type="button" id="playDonation"><span class="triangle" aria-hidden="true"></span><span id="playLabel">Включить трек</span></button>
+              <span id="nowPlaying"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Трек в эфире</span>
+            </div>
           </div>
           <div id="bellRow" aria-hidden="true" hidden></div>
         </div>
@@ -590,13 +581,7 @@ h1.very-long{font-size:clamp(23px,2.68vw,68px)}
   </aside>
 </main>
 <canvas id="confetti" hidden aria-hidden="true"></canvas>
-<audio id="theme" preload="auto" src="tv-small.wav"></audio>
-<audio id="claps" preload="auto" src="clap-small.wav"></audio>
-<audio id="beat" preload="auto" src="beat-small.wav"></audio>
-<audio id="bell" preload="auto" src="bell.wav"></audio>
-<audio id="crunch" preload="auto" src="crunch.wav"></audio>
-<audio id="purr" preload="auto" src="purr.wav"></audio>
-<audio id="trackClip" preload="auto"></audio>
+<audio id="trackClip" preload="auto" loop></audio>
 
 <script>
 'use strict';
@@ -712,106 +697,75 @@ const intro = {
   guest:byId('guest').textContent,role:byId('role').textContent,
   alt:byId('picture').getAttribute('aria-label'),footer:byId('footerText').textContent
 };
-const media=[...document.querySelectorAll('audio')];
-const toggle=byId('sound'), silentMotion=matchMedia('(prefers-reduced-motion:reduce)');
+const silentMotion=matchMedia('(prefers-reduced-motion:reduce)');
 const picks=[];
-let mode='intro', soundEnabled=true, timeouts=[], ringing=0;
-const levels={theme:.65,claps:.47,beat:.48,bell:.74,crunch:.61,purr:.89,trackClip:.8};
-try{
-  const saved=JSON.parse(localStorage.getItem('lzheogonyok.recap.volume'));
-  if(saved?.level>0 && saved.level<=100)levels.trackClip=saved.level/100;
-}catch{ /* Use the default volume when storage is unavailable. */ }
-for(const a of media){
-  a.volume=levels[a.id];
-  for(const ev of ['play','ended','pause'])a.addEventListener(ev,refreshSound);
-}
-function refreshSound(){
-  toggle.classList.toggle('playing',soundEnabled && media.some(a=>!a.paused && !a.ended));
-}
-function quiet(){
-  media.forEach(a=>a.pause());refreshSound();
-}
-function play(id, mix=false){
-  if(!mix)quiet();
-  if(!soundEnabled)return;
-  const a=byId(id);
-  a.currentTime=0;
-  a.play().catch(refreshSound);
-}
+let mode='intro', timeouts=[], ringing=0;
 function schedule(cb,ms){timeouts.push(setTimeout(cb,ms))}
 function clearTimers(){timeouts.forEach(clearTimeout);timeouts=[]}
-const track=byId('trackClip'), player=byId('trackPlayer'), seek=byId('trackSeek');
-let trackRequested=false;
-function timeLabel(seconds){
-  return Math.floor(seconds/60)+':'+String(Math.floor(seconds%60)).padStart(2,'0');
+
+const track=byId('trackClip'), volume=byId('streamVolume');
+const volumeKey='lzheogonyok.stream.volume';
+let volumeGain;
+try{
+  const level=Number(localStorage.getItem(volumeKey)) || JSON.parse(localStorage.getItem('lzheogonyok.recap.volume'))?.level;
+  if(Number.isInteger(level) && level>0 && level<=100)volume.value=level;
+}catch{ /* Storage can be disabled. */ }
+function applyVolume(gesture){
+  const level=volume.valueAsNumber/100;
+  const text=volume.value+'%';
+  byId('volumeText').textContent=text;
+  volume.setAttribute('aria-valuetext',text);
+  if(!volumeGain){
+    try{track.volume=level}catch{ /* Some mobile browsers only support Web Audio volume. */ }
+    if(gesture && Math.abs(track.volume-level)>.001 && window.AudioContext && location.protocol!=='file:'){
+      try{
+        const context=new AudioContext();
+        const gain=context.createGain();
+        context.createMediaElementSource(track).connect(gain).connect(context.destination);
+        volumeGain=gain;
+      }catch{ /* Keep native playback available. */ }
+    }
+  }
+  if(volumeGain){
+    volumeGain.gain.value=level;
+    if(gesture && volumeGain.context.state==='suspended')volumeGain.context.resume().catch(()=>{});
+  }
 }
-function trackPosition(){
-  const duration=Number.isFinite(track.duration)?track.duration:16;
-  const current=track.currentTime;
-  seek.max=duration;
-  seek.value=current;
-  seek.style.setProperty('--position',Math.min(100,current/duration*100)+'%');
-  const time=timeLabel(current)+' / '+timeLabel(duration);
-  byId('trackTime').textContent=time;
-  seek.setAttribute('aria-valuetext',time);
-}
-function trackControls(){
-  if(player.hidden)return;
-  const failed=Boolean(track.error);
-  const playing=!track.paused && !failed;
-  byId('trackToggle').classList.toggle('playing',playing);
-  byId('trackLabel').textContent=failed?'Повторить':playing?'Пауза':track.ended?'Ещё раз':'Слушать';
-  byId('trackError').hidden=!failed;
-  byId('trackTime').hidden=seek.hidden=failed;
-  trackPosition();
-}
+applyVolume(false);
+volume.addEventListener('input',()=>{
+  applyVolume(true);
+  try{localStorage.setItem(volumeKey,volume.value)}catch{ /* Keep the level for this visit. */ }
+});
+
 function selectClip(src){
-  trackRequested=false;
-  player.hidden=!src;
   track.pause();
-  if(src){
-    track.src=src;
-    trackControls();
-  }else if(track.hasAttribute('src')){
+  document.querySelectorAll('.tip-start').forEach(b=>b.remove());
+  document.body.classList.remove('clip-playing');
+  byId('trackStatus').hidden=!src;
+  byId('playLabel').textContent='Включить трек';
+  if(src)track.src=src;
+  else if(track.hasAttribute('src')){
     track.removeAttribute('src');
     track.load();
   }
 }
-function playClip(){
-  trackRequested=true;
-  if(!soundEnabled || player.hidden || !track.paused)return;
-  quiet();
-  if(track.error)track.load();
-  if(track.ended)track.currentTime=0;
-  track.play().catch(trackControls);
+function showPlayback(){
+  document.body.classList.toggle('clip-playing',!track.paused && !track.error);
+  if(track.error)byId('playLabel').textContent='Не загрузилось. Попробовать ещё раз';
 }
-for(const event of ['play','pause','loadedmetadata','ended','error'])track.addEventListener(event,trackControls);
-track.addEventListener('timeupdate',trackPosition);
-track.addEventListener('ended',()=>{trackRequested=false});
-seek.addEventListener('input',()=>{
-  track.currentTime=seek.valueAsNumber;
-  trackPosition();
-});
-byId('trackToggle').addEventListener('click',()=>{
-  if(!track.paused){
-    trackRequested=false;
-    track.pause();
-  }else{
-    if(!soundEnabled)toggle.click();
-    playClip();
-  }
-});
+function playClip(){
+  if(!track.hasAttribute('src') || (!track.paused && !track.error))return;
+  applyVolume(true);
+  if(track.error)track.load();
+  track.play().catch(error=>{
+    if(error.name==='AbortError')return;
+    showPlayback();
+    byId('playLabel').textContent='Попробовать ещё раз';
+  });
+}
+for(const event of ['playing','pause','error'])track.addEventListener(event,showPlayback);
+byId('playDonation').addEventListener('click',playClip);
 window.addEventListener('pagehide',()=>track.pause());
-toggle.addEventListener('click',()=>{
-  soundEnabled=!soundEnabled;
-  toggle.setAttribute('aria-pressed',String(soundEnabled));
-  byId('soundText').textContent=soundEnabled?'Звук вкл.':'Звук выкл.';
-  if(!soundEnabled)quiet();
-  else if(!player.hidden){if(trackRequested)playClip()}
-  else if(mode==='battle')rap();
-  else if(mode==='cat')play('purr');
-  else if(mode!=='bells')play('theme');
-});
 function button(text, cb, style='primary', withIcon=false){
   const b=document.createElement('button');
   b.type='button'; b.className=style;
@@ -945,7 +899,7 @@ function goal(total,sender,tip){
   byId('gLabel').textContent=pct>=100?'Полоска удовлетворена!':'Удовлетворение полоски!';
   latestDonor(sender,tip);
 }
-function announceTip({sender,tip,title}){
+function announceTip({sender,tip,title,clip}){
   const entry=document.createElement('p'),name=document.createElement('b');
   const amount=document.createElement('strong'),caption=document.createElement('span');
   entry.className='chat-tip';
@@ -953,17 +907,25 @@ function announceTip({sender,tip,title}){
   amount.textContent='+'+rubles(tip);
   caption.textContent=title;
   entry.append(name,' ',amount,caption);
+  if(clip){
+    for(const box of [entry,byId('donor')]){
+      const play=button('',playClip,'tip-start');
+      play.title='Включить трек «'+title+'»';
+      play.setAttribute('aria-label',play.title);
+      box.append(play);
+    }
+  }
   log.append(entry);
 }
 
 function start(){
-  mode='intro'; clearTimers();quiet();stopConfetti();picks.length=0;
+  mode='intro';clearTimers();stopConfetti();picks.length=0;
   byId('date').textContent='31 декабря 2026';
   television(0,intro,'23:50');goal(openingTotal,chimes.sender,chimes.tip);
   write({title:'Лжеогонёк',eyebrow:'',speech:intro.speech,style:'intro'});
   byId('eyebrow').innerHTML=intro.eyebrow;
   chat('',intro.footer);
-  actions(button('Впиливаемся!',()=>{play('theme');show(0)},'primary',true));
+  actions(button('Впиливаемся!',()=>show(0),'primary',true));
 }
 function show(index){
   mode='order';
@@ -978,7 +940,6 @@ function show(index){
   actions(...ep.choices.map(([answer,reply,who,what],i)=>button(answer,()=>{
     mode='reply';picks[index]=i;
     if(ep.clip)playClip();
-    else play('claps');
     message('',reply);
     if(index===2 && i===1){
       television(6,{guest:'Лжеель IV',role:'Кинопробы в «Ёлки 617»',alt:'Растерянная ёлка на съёмочной площадке'},'23:53');
@@ -992,21 +953,21 @@ function show(index){
   },'response')));
 }
 function clock(){
-  mode='clock';quiet();
+  mode='clock';
   television(11,{guest:'Куранты',role:'Вне очереди • девятые',alt:'Золотые часы в короне устало держат красную телефонную трубку'},'23:59');
   latestDonor(chimes.sender,chimes.tip);
   write({eyebrow:'Последний донат',title:'Мужики, я следующий?',
     ...chimes,credit:'12 ударов • оригинал, без ремиксов',
     speech:'Я в пять вечера скинул два косаря, чтобы без очереди. Мне ответили «поставим в 00:00». Я только сейчас понял, что это был таймкод.'});
   chat('Пермское Бусти ОПГ','Шейх, добей полоску!');
-  actions(button('Слушать все 12 ударов',chime,'primary',true),button('Сразу к двенадцатому',()=>finale(true),'response'));
+  actions(button('Отсчитать 12 ударов',chime,'primary',true),button('Сразу к двенадцатому',finale,'response'));
 }
 function chime(){
-  mode='bells';clearTimers();quiet();ringing=0;
+  mode='bells';clearTimers();ringing=0;
   write({eyebrow:'Куранты  •  Премьера',title:'Загадывайте!',speech:'Кто на «Фундаментале», без спойлеров. Остальные слушают год впервые.'});
   const row=byId('bellRow');row.hidden=false;
   row.replaceChildren(...Array.from({length:12},(_,i)=>{const b=document.createElement('i');b.textContent=i+1;return b}));
-  const skip=button('К двенадцатому удару',()=>finale(true),'response');skip.id='skip';actions(skip);
+  const skip=button('К двенадцатому удару',finale,'response');skip.id='skip';actions(skip);
   const bits=[
     ['Куранты','Первый пошёл.'],
     ['Сельдь_MC',picks[3]?'Опять многослойно.':'А можно я на второй куплет?'],
@@ -1026,26 +987,25 @@ function chime(){
     const i=ringing++;
     if(i)row.children[i-1].classList.remove('strike');
     row.children[i].classList.add('strike','done');
-    play('bell');chat(...bits[i]);
+    chat(...bits[i]);
     if(i<11)schedule(strike,870);
-    else {goal(target,'Шейх',250);byId('clock').textContent='00:00';schedule(()=>finale(false),800)}
+    else {goal(target,'Шейх',250);byId('clock').textContent='00:00';schedule(finale,800)}
   }
   strike();
 }
 function openRecap(){
-  clearTimers();quiet();stopConfetti();
-  location.assign(soundEnabled ? 'recap.html' : 'recap.html#silent');
+  clearTimers();track.pause();stopConfetti();
+  location.assign('recap.html');
 }
-function finale(skip){
+function finale(){
   clearTimers();mode='greeting';
-  if(skip)play('bell');
   goal(target,'Шейх',250);byId('date').textContent='1 января 2027';
   television(8,{guest:'ЛжеДипы и чат',role:'Дождались!',alt:'Мандарин, заяц, привидение и мухомор встречают Новый год вместе'},'00:00');
   write({eyebrow:'DEEP-EX-SENSE  ✦  Лжедмитрий IV',title:'С Новым годом!',style:'final',
     speech:'Дип, Дима, спасибо за вашу музыку и за вечера, когда заходишь на стрим на пять минут, а уходишь уже утром.\n\nЖелаю вам в 2027-м на концерте опустить микрофоны и услышать, как весь зал до последнего слова дочитывает за вас. Обнял обоих!'});
   chat('Пряник','Дип, а можно теперь микрофон пониже?');
   actions(button('Закончить стрим',battle),button('К распаковке',openRecap,'response'));
-  play('theme',true);celebrate();
+  celebrate();
 }
 function battle(){
   mode='battle';stopConfetti();goal(target+11000,'МС Пряник',11000);
@@ -1056,7 +1016,7 @@ function battle(){
   rap();
 }
 function rap(){
-  clearTimers();play('beat');
+  clearTimers();
   const verses=[
     'Вышел я на баттл с котом.',
     'Зал орёт «Сожри его, Пряник!»',
@@ -1067,10 +1027,10 @@ function rap(){
   chat('Звукорежиссёр','Чат, вы какого Пряника заказывали?');
   function highlight(i){
     verses.forEach((v,n)=>{v.classList.toggle('visible',n<=i);v.classList.toggle('active',n===i)});
-    if(i===3){play('crunch',true);chat('Крошки_со_стола','Техническое поражение.')}
+    if(i===3)chat('Крошки_со_стола','Техническое поражение.');
     if(i===4)chat('Пряник','А теперь опустите микрофон.');
   }
-  if(silentMotion.matches){highlight(4);play('crunch',true);return}
+  if(silentMotion.matches){highlight(4);return}
   highlight(0);
   [2350,5090,7920,10500].forEach((ms,i)=>schedule(()=>highlight(i+1),ms));
 }
@@ -1080,8 +1040,7 @@ function cat(){
   write({eyebrow:'Заказ от Дипа  •  Вне очереди',title:'АСМР от Пряника',
     credit:'Слышно, чат?',speech:'Заяц всё-таки уснул в 04:27. С первого раза правильно прочитал.\n\nМужики, пусть в новом году у вас почаще будет вот так спокойно и хорошо.'});
   chat('Заяц_офлайн','Пользователь покинул чат.');
-  actions(button('К распаковке',openRecap,'primary',true),button('Ещё раз',()=>play('purr'),'response'),button('В начало',start,'response'));
-  play('purr');
+  actions(button('К распаковке',openRecap,'primary',true),button('В начало',start,'response'));
 }
 
 const fx = byId('confetti');
@@ -1125,7 +1084,6 @@ function celebrate(){
 }
 
 
-if (location.hash === '#silent') toggle.click();
 start();
 </script>
 </body>
