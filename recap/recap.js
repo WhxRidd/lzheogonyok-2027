@@ -104,21 +104,34 @@ function mountRecap(streamMusic) {
       <symbol id="flame" viewBox="0 0 44 48">
         <path d="M16 46C0 41 0 26 10 15c-1 6 1 9 4 11C13 16 29 11 22 0c11 4 16 14 12 25 3-2 5-6 5-8 8 15-2 27-13 29 6-6 4-13-2-17 1 6-10 9-8 17Z"/>
       </symbol>
-      <path id="outline-a" d="M163 125Q145 73 191 32C240-8 333 3 341 83L352 83 351 114 339 126Q345 163 328 196L359 204 399 241 425 278 96 278 125 240Q146 197 203 198L211 189 186 186 188 181 161 174 165 152 146 153 150 141Z"/>
-      <path id="outline-b" d="M193 466C174 464 151 426 155 377L156 361Q175 282 276 281C329 281 337 304 342 325L357 366Q374 373 373 409Q371 439 347 445L327 488 369 497Q398 504 428 558L89 558 126 516Q147 492 193 490Z"/>
-      <clipPath id="cut-a"><use href="#outline-a"/></clipPath>
-      <clipPath id="cut-b"><use href="#outline-b"/></clipPath>
-      <g id="deep">
-        <use href="#outline-a" stroke="#fff9eb" stroke-width="13" stroke-linejoin="round"/>
-        <image href="hosts.jpg" width="560" height="560" clip-path="url(#cut-a)"/>
-      </g>
-      <g id="dima">
-        <use href="#outline-b" stroke="#fff9eb" stroke-width="13" stroke-linejoin="round"/>
-        <image href="hosts.jpg" width="560" height="560" clip-path="url(#cut-b)"/>
-      </g>
+      <!-- Both cutouts use the stream's 1254 × 1254 camera image. -->
+      <image id="holiday-hosts" href="holiday-hosts.webp" width="1254" height="1254"/>
+      <path id="boar" d="M187 593Q213 517 273 421
+        C178 425 156 306 246 285C223 191 272 83 350 45
+        Q387 3 420 5Q461 4 507 18Q594 7 638 62Q700 76 737 124
+        Q773 90 810 83Q824 174 777 219L830 286
+        Q878 239 913 290Q958 353 905 411Q874 511 893 605
+        Q891 623 864 623H216Q182 619 187 593Z"/>
+      <path id="hydrant" clip-rule="evenodd" fill-rule="evenodd"
+        d="M444 832Q398 721 504 670Q531 633 559 630L705 630
+        Q790 661 825 793C893 796 899 903 823 911Q775 914 756 867
+        V908H717V938H745V954H788L807 982H824V1012H803
+        Q797 1156 755 1156Q735 1155 718 1135V1238H742V1250H441V1238H461V1138
+        Q441 1160 417 1154Q380 1142 377 1012H358V983H378L391 954H441V939H461V909
+        H423V889Q400 878 425 859V840Z
+        M386 1020Q391 1144 424 1145Q448 1148 460 1105V1058H437V1043H404Z
+        M720 1055V1104Q736 1153 761 1145Q790 1136 793 1020L783 1043H741V1055Z"/>
+      <clipPath id="cut-boar"><use href="#boar"/></clipPath>
+      <clipPath id="cut-hydrant"><use href="#hydrant"/></clipPath>
       <symbol id="duo" viewBox="0 0 600 600">
-        <g transform="translate(-122 104) rotate(-10 280 146) scale(1.12)"><use href="#deep"/></g>
-        <g transform="translate(686 -112) rotate(9 -252 427) scale(-1.12 1.12)"><use href="#dima"/></g>
+        <g transform="translate(428 336) rotate(9) scale(.52) translate(-616 -943)">
+          <use href="#hydrant" fill="#fff9eb" stroke="#fff9eb" stroke-width="30" stroke-linejoin="round"/>
+          <use href="#holiday-hosts" clip-path="url(#cut-hydrant)"/>
+        </g>
+        <g transform="translate(193 260) rotate(-9) scale(.45) translate(-558 -313)">
+          <use href="#boar" fill="#fff9eb" stroke="#fff9eb" stroke-width="34" stroke-linejoin="round"/>
+          <use href="#holiday-hosts" clip-path="url(#cut-boar)"/>
+        </g>
       </symbol>
       <symbol id="bolt" viewBox="0 0 100 140">
         <path d="M97 1 11 66 46 70 0 139 91 54 58 54Z"/>
