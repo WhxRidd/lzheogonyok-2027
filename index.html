@@ -337,10 +337,12 @@ button:focus-visible,#log:focus-visible{outline:2px solid #fff;outline-offset:-4
 #donationGif{display:none}
 #donationVideo{opacity:0;background:transparent}
 #donationVideo.playing{opacity:1}
-.frame:has(#donationVideo.playing){background:transparent}
-.frame:has(#donationVideo.playing) :is(.picture,#donationGif){visibility:hidden}
 :is([data-mode=order],[data-mode=clock]) .alert{align-self:start}
+/* Reserve the same space before and after the alert. Only the winter scene shows through. */
 :is([data-mode=order],[data-mode=clock]) .monitor{aspect-ratio:16/9;box-shadow:none}
+:is([data-mode=order],[data-mode=clock]) .frame{background:transparent}
+:is([data-mode=order],[data-mode=clock]) .picture{visibility:hidden}
+:is([data-mode=order],[data-mode=clock]) .monitor:not(:has(#donationVideo.playing,#donationGif[src])) .stamp{display:none}
 :is([data-mode=order],[data-mode=clock]) #donationGif[src]{display:block}
 :is([data-mode=order],[data-mode=clock]) .caption,[data-mode=intro] .alert{display:none}
 [data-mode=cat] .monitor{aspect-ratio:1.22}
@@ -584,13 +586,13 @@ h1.very-long{font-size:clamp(18px,3.38cqw,68px)}
 <script>
 'use strict';
 const byId=id=>document.getElementById(id);
-// Optional episode/chimes fields: gif replaces the illustration, alertVideo plays once over it.
+// Optional alertVideo plays once. Use gif for an image-only alert instead.
 const episodes = [
   {
     img:9, type:'Заявка с кухни', title:'Плотнейший салат',
     guest:'МС Оливье', role:'Состав менялся 12 раз',
     alt:'Из хрустальной миски выглядывает оливье. Ложка стоит вертикально.',
-    sender:'mari_kazy', tip:500, alertVideo:'alerts/kitchen.mp4',
+    sender:'mari_kazy', tip:500, alertVideo:'alerts/kitchen.mp4?v=2',
     question:'Дип, ты написал «Всем плотнейший салат!». Я думал, это рецепт. У меня теперь в оливье ложка стоит. Я перевернул таз. Она висит.',
     chat:'kymis145', line:'Я за салатом занимал.',
     choices:[
@@ -603,7 +605,7 @@ const episodes = [
     credit:'Лжедмитрий IV, ТЕППО, DEEP-EX-SENSE',
     guest:'ВИА «Простыни»', role:'Три тенора • одна стирка',
     alt:'Три привидения с микрофоном в наушниках и золотых цепях',
-    sender:'TayaTemnaya', tip:2027, alertVideo:'alerts/loft.mp4',
+    sender:'TayaTemnaya', tip:2027, alertVideo:'alerts/loft.mp4?v=2',
     question:'Я второго января не смог найти свою куртку. Вы второго января выпустили трек ВТРОЁМ. Как вы вообще друг друга нашли?',
     chat:'kymis145', line:'Я всё ещё за салатом.',
     choices:[
@@ -616,7 +618,7 @@ const episodes = [
     credit:'Лжедмитрий IV и DEEP-EX-SENSE',
     guest:'Мухомор Максим', role:'Единственный свидетель',
     alt:'Лесной мухомор с комиксом в руках',
-    sender:'mushroom_grib', tip:616, alertVideo:'alerts/mushroom.mp4',
+    sender:'mushroom_grib', tip:616, alertVideo:'alerts/mushroom.mp4?v=2',
     question:'Дип, у нас опять украли Димона. Нашёл в лесу под ёлкой здоровый мешок. Изнутри просят не спойлерить альбом. Развязывать?',
     chat:'Dustbeanul', line:'Ну вы же сами заказали.',
     choices:[
@@ -629,7 +631,7 @@ const episodes = [
     credit:'Lodoss и DEEP-EX-SENSE',
     guest:'Сельдь MC', role:'Участница шоу «Голос» под шубой',
     alt:'Селёдка под шубой в наушниках поёт в микрофон',
-    sender:'Svet_ochka1', tip:1250, alertVideo:'alerts/ok.mp4',
+    sender:'Svet_ochka1', tip:1250, alertVideo:'alerts/ok.mp4?v=2',
     question:'Я попросила добавить меня на фит с Дипом и Лодоссом. Меня добавили в салат. Можно мне хотя бы один куплет?',
     chat:'mmarina_k', line:'Тут и так с составом беда.',
     choices:[
@@ -642,7 +644,7 @@ const episodes = [
     credit:'Лжедмитрий IV, DEEP-EX-SENSE, Сны Саламандры',
     guest:'Заяц', role:'Бодрствует с 14 августа',
     alt:'Заяц в ночном колпаке с красными от бессонницы глазами',
-    sender:'haruchiyo_311005', tip:427, alertVideo:'alerts/cat.mp4',
+    sender:'haruchiyo_311005', tip:427, alertVideo:'alerts/cat.mp4?v=2',
     question:'Поставил ваш трек на ночь. Рядом с названием было написано «04:27». Я думал, это во сколько я усну.',
     chat:'oblachko_s', line:'Пользователь в чате 139 дней подряд.',
     choices:[
@@ -655,7 +657,7 @@ const episodes = [
     credit:'DEEP-EX-SENSE',
     guest:'МС Цикада', role:'Прямое включение из сугроба',
     alt:'Цикада в гавайской рубашке и тёмных очках загорает в шезлонге посреди сугроба',
-    sender:'zavaa9', tip:2001, alertVideo:'alerts/summer.mp4',
+    sender:'zavaa9', tip:2001, alertVideo:'alerts/summer.mp4?v=2',
     question:'Дип выпустил «Песнь о лете» в сентябре. Я по его календарю сейчас в отпуске. Сланцы вмёрзли в Байкал. Когда у нас Новый год?',
     chat:'luchevsky', line:'Подписываюсь под вопросом.',
     choices:[
@@ -668,7 +670,7 @@ const episodes = [
     credit:'Лжедмитрий IV и DieSenpai в студии',
     guest:'Чайник', role:'Не чайные церемонии',
     alt:'Кипящий чайник в наушниках за микшерным пультом',
-    sender:'y_osir', tip:3000, alertVideo:'alerts/studio.mp4',
+    sender:'y_osir', tip:3000, alertVideo:'alerts/studio.mp4?v=2',
     question:'Видел на Бусти, как вы делаете биты из белого шума. Мужики, я у вас на кухне с 2014 года этот звук делаю. Где моё имя в титрах?',
     chat:'pufiuwu_purplab', line:'Кто опять включил вторую конфорку?',
     reaction:['Лесная хтонь','ШУУУУУУУУУУММММ'],
@@ -682,7 +684,7 @@ const episodes = [
     credit:'То, что не вошло в ролик RESONANCE',
     guest:'МС Цикада', role:'Премия «Голос дачного посёлка»',
     alt:'Растроганная цикада в золотой бабочке прижимает к себе награду в форме звезды',
-    sender:'lucinsia', tip:179, alertVideo:'alerts/rock.mp4',
+    sender:'lucinsia', tip:179, alertVideo:'alerts/rock.mp4?v=2',
     question:'Дип, ты сказал, что с нейросеткой ради мема и без монетизации можно. Я сделала ремикс на своё «ц-ц-ц». Соседи скинулись мне на 179 ₽, чтобы я замолчала. Это монетизация?',
     chat:'usebess228', line:'Я два раза переводил.',
     choices:[
@@ -827,7 +829,7 @@ function message(sender,speech,tip,gif,alertVideo){
   const box=byId('message');
   byId(sender?'alertText':'scriptText').append(box);
   box.classList.toggle('donation',Boolean(sender));
-  if(sender && gif)alertGif.src=gif;
+  if(sender && gif && !alertVideo)alertGif.src=gif;
   else if(alertGif.src)alertGif.removeAttribute('src');
   stopAlertVideo();
   if(sender && alertVideo)playAlertVideo(alertVideo);
@@ -902,7 +904,7 @@ function chat(name,line){
 document.fonts.ready.then(toLatest);
 addEventListener('resize',toLatest);
 const target=25000, openingTotal=14750;
-const chimes={sender:'quasar__96',tip:2000,alertVideo:'alerts/lights.mp4'};
+const chimes={sender:'quasar__96',tip:2000,alertVideo:'alerts/lights.mp4?v=2'};
 const finalTip={sender:'tieheh',tip:250};
 function latestDonor({sender,tip}){
   const box=byId('donor'),name=document.createElement('span'),sum=document.createElement('span');
