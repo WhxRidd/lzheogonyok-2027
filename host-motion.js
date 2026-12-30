@@ -7,9 +7,10 @@ function animateHosts(music, alertPlayer, reducedMotion) {
   const boar = cams.querySelector('#boarNod'), hydrant = cams.querySelector('#hydrantRock');
   const hatL = cams.querySelector('#boarPom'), hatR = cams.querySelector('#hydrantPom');
 
-  // BPM and first beat (seconds) in each of the four 16-second stream clips.
+  // BPM and first beat (seconds) in each 16-second stream clip.
   const tracks = {
     'recap/cut-02.mp3': { bpm: 135, first: .030, intro: 6.68 },
+    'recap/cut-10.mp3': { bpm: 110, first: .205 },
     'recap/cut-03.mp3': { bpm: 130, first: 0, intro: .92 },
     'recap/cut-06.mp3': { bpm: 120, first: .485 },
     'recap/cut-04.mp3': { bpm: 143, first: .115 }

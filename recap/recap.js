@@ -6,6 +6,7 @@ const greetingVideo = '';
 const songs = {
   lullaby: ['Антиколыбельная', 'Лжедмитрий IV, DEEP-EX-SENSE, Сны Саламандры'],
   ghosts: ['Призраки настоящего', 'Лжедмитрий IV, ТЕППО, DEEP-EX-SENSE'],
+  forest: ['Что скрывает лес', 'Лжедмитрий IV, DEEP-EX-SENSE'],
   gills: ['Жабры', 'Lodoss, DEEP-EX-SENSE'],
   summer: ['Песнь о лете', 'DEEP-EX-SENSE'],
   sight: ['Когда лучше не видеть', 'Sagath, Лжедмитрий IV']
@@ -39,7 +40,7 @@ const chapters = [
     punchline: 'ДА ВЕЗДЕ!'
   },
   {
-    label: 'Что скрывает лес', theme: 'rose', music: 'lullaby', file: 'cut-06.mp3',
+    label: 'Что скрывает лес', theme: 'rose', music: 'forest', file: 'cut-10.mp3',
     intro: 'Самый необычный перформанс на треке',
     headline: 'Что<br>скрывает<br><em>лес</em>',
     note: 'в Новосибирске',
