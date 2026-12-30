@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#041418">
 <title>Лжеогонёк 2027 • DEEP-EX-SENSE и Лжедмитрий IV</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="Куранты скинули два косаря вне очереди. А перед ними всё ещё восемь донатов. Новогодний эфир для ЛжеДипов.">
+<meta name="description" content="За куранты скинули два косаря вне очереди. А перед ними всё ещё восемь шуточных донатов. Новогодний эфир для ЛжеДипов.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ru_RU">
 <meta property="og:title" content="Лжеогонёк 2027">
@@ -524,7 +524,7 @@ h1.very-long{font-size:clamp(23px,2.68vw,68px)}
   </div>
   <section class="stage" aria-label="Новогоднее шоу">
     <header>
-      <strong class="orders">Донаты от 5К <span>— вне очереди</span></strong>
+      <strong class="orders">Шуточные донаты <span>от 5К — вне очереди</span></strong>
       <div class="volume">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9.3 9.3 0 0 1 0 13"/></svg>
         <input type="range" id="streamVolume" min="1" max="100" value="80" aria-label="Громкость музыки">
@@ -547,7 +547,7 @@ h1.very-long{font-size:clamp(23px,2.68vw,68px)}
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.5 3.1 12.8C-2.8 6.5 5.9-1 12 5.4 18.1-1 26.8 6.5 20.9 12.8Z"/></svg>
               <span id="sender"></span><strong id="tipAmount"></strong>
             </div>
-            <p id="speech">Дип, Дима, куранты скинули два косаря, чтобы вы поставили их ровно в полночь. До Нового года десять минут. Перед ними восемь донатов. Первый — от салата.</p>
+            <p id="speech">Дип, Дима, вам скинули два косаря, чтобы вы поставили куранты ровно в полночь. До Нового года десять минут. Перед курантами восемь донатов. Первый — про салат.</p>
             <div id="trackStatus" hidden>
               <span id="trackLoading">Загрузка трека…</span>
               <span id="nowPlaying" hidden><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="playingTitle"></span></span>
@@ -567,7 +567,7 @@ h1.very-long{font-size:clamp(23px,2.68vw,68px)}
       <div class="metal meter"><div class="track"><div id="bar"></div><div class="amount"><span id="amount"></span> RUB (<span id="percent"></span>)</div></div></div>
       <div class="scale"><span>0</span><span>25 000</span></div>
     </div>
-    <div class="metal donor"><div id="donor">Куранты — 2 000 RUB</div></div>
+    <div class="metal donor"><div id="donor"></div></div>
   </div>
   <aside class="chat" aria-label="Чат персонажей">
     <div class="chat-body">
@@ -592,7 +592,7 @@ const episodes = [
     img:9, type:'Заявка с кухни', title:'Плотнейший салат',
     guest:'МС Оливье', role:'Состав менялся 12 раз',
     alt:'Из хрустальной миски выглядывает оливье. Ложка стоит вертикально.',
-    sender:'Оливье_без_горошка', tip:500,
+    sender:'mari_kazy', tip:500,
     question:'Дип, ты написал «Всем плотнейший салат!». Я думал, это рецепт. У меня теперь в оливье ложка стоит. Я перевернул таз. Она висит.',
     chat:'kymis145', line:'Я за салатом занимал.',
     choices:[
@@ -605,7 +605,7 @@ const episodes = [
     credit:'Лжедмитрий IV, ТЕППО, DEEP-EX-SENSE',
     guest:'ВИА «Простыни»', role:'Три тенора • одна стирка',
     alt:'Три привидения с микрофоном в наушниках и золотых цепях',
-    sender:'Первое_января', tip:2027,
+    sender:'TayaTemnaya', tip:2027,
     question:'Я второго января не смог найти свою куртку. Вы второго января выпустили трек ВТРОЁМ. Как вы вообще друг друга нашли?',
     chat:'kymis145', line:'Я всё ещё за салатом.',
     choices:[
@@ -618,7 +618,7 @@ const episodes = [
     credit:'Лжедмитрий IV и DEEP-EX-SENSE',
     guest:'Мухомор Максим', role:'Единственный свидетель',
     alt:'Лесной мухомор с комиксом в руках',
-    sender:'Украли_Димона', tip:616,
+    sender:'mushroom_grib', tip:616,
     question:'Дип, у нас опять украли Димона. Нашёл в лесу под ёлкой здоровый мешок. Изнутри просят не спойлерить альбом. Развязывать?',
     chat:'Dustbeanul', line:'Ну вы же сами заказали.',
     choices:[
@@ -631,7 +631,7 @@ const episodes = [
     credit:'Lodoss и DEEP-EX-SENSE',
     guest:'Сельдь MC', role:'Участница шоу «Голос» под шубой',
     alt:'Селёдка под шубой в наушниках поёт в микрофон',
-    sender:'Сельдь_MC', tip:1250,
+    sender:'Svet_ochka1', tip:1250,
     question:'Я попросила добавить меня на фит с Дипом и Лодоссом. Меня добавили в салат. Можно мне хотя бы один куплет?',
     chat:'mmarina_k', line:'Тут и так с составом беда.',
     choices:[
@@ -644,7 +644,7 @@ const episodes = [
     credit:'Лжедмитрий IV, DEEP-EX-SENSE, Сны Саламандры',
     guest:'Заяц', role:'Бодрствует с 14 августа',
     alt:'Заяц в ночном колпаке с красными от бессонницы глазами',
-    sender:'Заяц_онлайн', tip:427,
+    sender:'haruchiyo_311005', tip:427,
     question:'Поставил ваш трек на ночь. Рядом с названием было написано «04:27». Я думал, это во сколько я усну.',
     chat:'oblachko_s', line:'Пользователь в чате 139 дней подряд.',
     choices:[
@@ -657,7 +657,7 @@ const episodes = [
     credit:'DEEP-EX-SENSE',
     guest:'МС Цикада', role:'Прямое включение из сугроба',
     alt:'Цикада в гавайской рубашке и тёмных очках загорает в шезлонге посреди сугроба',
-    sender:'Календарь_Дипа', tip:2001,
+    sender:'zavaa9', tip:2001,
     question:'Дип выпустил «Песнь о лете» в сентябре. Я по его календарю сейчас в отпуске. Сланцы вмёрзли в Байкал. Когда у нас Новый год?',
     chat:'luchevsky', line:'Подписываюсь под вопросом.',
     choices:[
@@ -670,7 +670,7 @@ const episodes = [
     credit:'Лжедмитрий IV и DieSenpai в студии',
     guest:'Чайник', role:'Не чайные церемонии',
     alt:'Кипящий чайник в наушниках за микшерным пультом',
-    sender:'Чайник_закипел', tip:3000,
+    sender:'y_osir', tip:3000,
     question:'Видел на Бусти, как вы делаете биты из белого шума. Мужики, я у вас на кухне с 2014 года этот звук делаю. Где моё имя в титрах?',
     chat:'pufiuwu_purplab', line:'Кто опять включил вторую конфорку?',
     reaction:['Лесная хтонь','ШУУУУУУУУУУММММ'],
@@ -684,7 +684,7 @@ const episodes = [
     credit:'То, что не вошло в ролик RESONANCE',
     guest:'МС Цикада', role:'Премия «Голос дачного посёлка»',
     alt:'Растроганная цикада в золотой бабочке прижимает к себе награду в форме звезды',
-    sender:'МС_Цикада', tip:179,
+    sender:'lucinsia', tip:179,
     question:'Дип, ты сказал, что с нейросеткой ради мема и без монетизации можно. Я сделала ремикс на своё «ц-ц-ц». Соседи скинулись мне на 179 ₽, чтобы я замолчала. Это монетизация?',
     chat:'usebess228', line:'Я два раза переводил.',
     choices:[
@@ -830,7 +830,6 @@ const patrons={
   'TayaTemnaya':[0,0],'domostroy_vi':[1,1],'rainbow_fox1999':[2,4],'y_osir':[3,1],
   'mari_kazy':[0,0],'quasar__96':[5,1],'tieheh':[2,2],'LD_IV':[4,3],
   'lucinsia':[0,5],'Svet_ochka1':[4,0],'mushroom_grib':[2,0],'Лесная хтонь':[5,0],
-  'Оливье_без_горошка':[5,1],'Шеф_повар':[3,4],'Лесная хтонь':[5,0],
   'МиЦеКоконФМ':[4,3]
 };
 const tags=['★','♛','1ˢᵗ','◆','✦','✓'];
@@ -861,8 +860,9 @@ function chat(name,line){
 document.fonts.ready.then(toLatest);
 addEventListener('resize',toLatest);
 const target=25000, openingTotal=14750;
-const chimes={sender:'Куранты',tip:2000};
-function latestDonor(sender,tip){
+const chimes={sender:'quasar__96',tip:2000};
+const finalTip={sender:'tieheh',tip:250};
+function latestDonor({sender,tip}){
   const box=byId('donor'),name=document.createElement('span'),sum=document.createElement('span');
   name.textContent=sender;
   sum.className=typeof tip==='number'?'sum rub':'sum';
@@ -870,14 +870,14 @@ function latestDonor(sender,tip){
   box.classList.toggle('current-tip',mode==='order');
   box.replaceChildren(name,' ',sum);
 }
-function goal(total,sender,tip){
+function goal(total,donation){
   const pct=Math.round(total*100/target);
   byId('goal').classList.toggle('over',pct>=100);
   byId('percent').textContent=pct+'%';
   byId('amount').textContent=total.toLocaleString('ru-RU');
   byId('bar').style.width=Math.min(100,total*100/target)+'%';
   byId('gLabel').textContent=pct>=100?'Полоска удовлетворена!':'Удовлетворение полоски!';
-  latestDonor(sender,tip);
+  latestDonor(donation);
 }
 function announceTip({sender,tip,title}){
   const entry=document.createElement('p'),name=document.createElement('b');
@@ -893,7 +893,7 @@ function announceTip({sender,tip,title}){
 function start(){
   mode='intro';clearTimers();resetClip();stopConfetti();picks.length=0;
   byId('date').textContent='31 декабря 2026';
-  television(0,intro,'23:50');goal(openingTotal,chimes.sender,chimes.tip);
+  television(0,intro,'23:50');goal(openingTotal,chimes);
   write({title:'Лжеогонёк',eyebrow:'',speech:intro.speech,style:'intro'});
   byId('eyebrow').innerHTML=intro.eyebrow;
   chat('',intro.footer);
@@ -905,7 +905,7 @@ function show(index){
   selectClip(ep);
   television(ep.img,ep,'23:'+(51+index));
   const total=episodes.slice(0,index+1).reduce((sum,order)=>sum+order.tip,openingTotal);
-  goal(total,ep.sender,ep.tip);
+  goal(total,ep);
   write({title:ep.title,eyebrow:'Донат '+(index+1)+'/'+episodes.length+'  •  '+ep.type,
          credit:ep.credit,sender:ep.sender,tip:ep.tip,speech:ep.question});
   announceTip(ep);
@@ -932,7 +932,7 @@ function clock(){
   // Buffer the first strike while the viewer reads the donation.
   bellChannel();
   television(11,{guest:'Куранты',role:'Вне очереди • девятые',alt:'Золотые часы в короне устало держат красную телефонную трубку'},'23:59');
-  latestDonor(chimes.sender,chimes.tip);
+  latestDonor(chimes);
   write({eyebrow:'Последний донат',title:'Мужики, я следующий?',
     ...chimes,credit:'12 ударов • оригинал, без ремиксов',
     speech:'Я в пять вечера скинул два косаря, чтобы без очереди. Мне ответили «поставим в 00:00». Я только сейчас понял, что это был таймкод.'});
@@ -994,7 +994,7 @@ function chime(first){
     if(i<11)schedule(strike,870);
     else {
       skip.hidden=true;
-      goal(target,'Шейх',250);byId('clock').textContent='00:00';
+      goal(target,finalTip);byId('clock').textContent='00:00';
       schedule(finale,2100);
     }
   }
@@ -1032,7 +1032,7 @@ function finale(){
     byId('trackStatus').hidden=false;
     music.play();
   }
-  goal(target,'Шейх',250);byId('date').textContent='1 января 2027';
+  goal(target,finalTip);byId('date').textContent='1 января 2027';
   television(8,{guest:'ЛжеДипы и чат',role:'Дождались!',alt:'МС Цикада, заяц, привидение и мухомор встречают Новый год вместе'},'00:00');
   write({eyebrow:'DEEP-EX-SENSE  ✦  Лжедмитрий IV',title:'С Новым годом!',style:'final',
     speech:'Дип, Дима, спасибо за вашу музыку и за вечера, когда заходишь на стрим на пять минут, а уходишь уже утром.\n\nЖелаю вам в 2027-м на концерте опустить микрофоны и услышать, как весь зал до последнего слова дочитывает за вас. Обнял обоих!'});
@@ -1041,7 +1041,7 @@ function finale(){
   celebrate();
 }
 function battle(){
-  mode='battle';stopConfetti();goal(target+11000,'МС Пряник',11000);
+  mode='battle';stopConfetti();goal(target+11000,{sender:'kod3112',tip:11000});
   television(12,{guest:'МС Пряник',role:'Тульский • вызван по ошибке',alt:'Надкушенный пряничный человечек в золотых цепях на рэп-баттле'},'00:01');
   write({eyebrow:'Попытка сократить стрим  •  Дубль 49',title:'Пряникозавершение',style:'very-long',
     credit:'Баттл за микрофон • МС Пряник против Пряника',speech:''});
@@ -1068,7 +1068,7 @@ function rap(){
   [2350,5090,7920,10500].forEach((ms,i)=>schedule(()=>highlight(i+1),ms));
 }
 function cat(){
-  clearTimers();mode='cat';goal(target*2027/100,'Пряник','1 МЯУ');
+  clearTimers();mode='cat';goal(target*2027/100,{sender:'CuHamster',tip:'1 МЯУ'});
   resetClip();
   music.play('purr.wav');
   television(13,{guest:'Пряник',role:'Заслуженный мурчатель',alt:'Полосатый кот Пряник положил передние лапы на серый плед и смотрит в камеру'},'04:27');
