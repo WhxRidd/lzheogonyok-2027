@@ -206,7 +206,7 @@ FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 
 -->
-<link id="recapStyle" rel="stylesheet" href="recap/recap.css?v=4" media="not all">
+<link id="recapStyle" rel="stylesheet" href="recap/recap.css?v=5" media="not all">
 <style id="streamStyle">
 @font-face {
   font-family:Lobster;src:url("lob-cyr.woff2") format("woff2");
@@ -627,7 +627,8 @@ h1.very-long{font-size:clamp(18px,3.38cqw,68px)}
 
 <script src="crossfade.js?v=2"></script>
 <script src="host-motion.js?v=2"></script>
-<script src="recap/recap.js?v=9"></script>
+<script defer src="recap/vendor/hls.light.min.js"></script>
+<script src="recap/recap.js?v=10"></script>
 <script>
 'use strict';
 const byId=id=>document.getElementById(id);

@@ -1,7 +1,7 @@
 'use strict';
 
-// Set this to the final video URL when the greetings are ready.
-const greetingVideo = '';
+// The downloadable edition contains one MP4 so it also plays without an HTTP server.
+const greetingVideo = location.protocol === 'file:' ? 'greetings/video.mp4' : 'greetings/index.m3u8';
 
 const songs = {
   lullaby: ['Антиколыбельная', 'Лжедмитрий IV, DEEP-EX-SENSE, Сны Саламандры'],
@@ -181,8 +181,21 @@ function mountRecap(streamMusic) {
     </footer>
   </main>
   <dialog id="greetingPlayer" aria-label="Новогодние поздравления">
-    <form method="dialog"><button aria-label="Закрыть видео">Закрыть ×</button></form>
-    <video id="greetingClip" controls playsinline preload="none"></video>
+    <div id="finalDonation">
+      <video id="finalGif" playsinline disablepictureinpicture preload="none" src="alerts/summer.mp4?v=2" aria-label="Двое танцуют у воды"></video>
+      <p class="final-sender">Акины_<em>Несущей</em>_Видео <span>- 5 000 RUB!</span></p>
+      <p class="final-message">Мужики, вам тут видос принесли!</p>
+      <a id="finalLink" href="recap.html#video">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 15l6-6m-5-3 2-2a5.65 5.65 0 0 1 8 8l-2 2m-4 4-2 2a5.65 5.65 0 0 1-8-8l2-2"/></svg>
+        <span>whxridd.github.io/<wbr>lzheogonyok-2027/<wbr>recap.html#video</span>
+      </a>
+    </div>
+    <button id="finalReady" hidden>Ну что, машенники, готовы?</button>
+    <video id="greetingClip" controls playsinline preload="metadata" aria-label="Поздравления с Новым годом" hidden></video>
+    <button id="retryGreeting" hidden>Не удалось загрузить видео. Повторить</button>
+    <button id="closeGreetings" aria-label="Закрыть видео">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg>
+    </button>
   </dialog>
   `);
 
@@ -199,6 +212,10 @@ function mountRecap(streamMusic) {
   const volume = $('volume');
   const greetingPlayer = $('greetingPlayer');
   const greetingClip = $('greetingClip');
+  const donation = $('finalDonation');
+  const finalGif = $('finalGif');
+  const ready = $('finalReady');
+  const retry = $('retryGreeting');
   const play = $('play');
   const last = chapters.length - 1;
   let page = 0;
@@ -283,13 +300,8 @@ function mountRecap(streamMusic) {
     if (page === last) {
       const links = document.createElement('div');
       links.className = 'end-links';
-      if (greetingVideo) {
-        links.innerHTML = '<button class="primary" id="greetings">Поздравления <svg aria-hidden="true"><use href="#arrow"/></svg></button>';
-        links.querySelector('#greetings').addEventListener('click', openGreetings);
-      } else {
-        links.classList.add('coming');
-        links.innerHTML = '<span>Скоро здесь будут видеопоздравления</span>';
-      }
+      links.innerHTML = '<button class="primary" id="greetings">К видео <svg aria-hidden="true"><use href="#arrow"/></svg></button>';
+      links.querySelector('#greetings').addEventListener('click', () => openGreetings());
       const restart = document.createElement('button');
       restart.id = 'restart';
       restart.textContent = 'Сначала';
@@ -300,20 +312,86 @@ function mountRecap(streamMusic) {
     return section;
   }
 
-  function openGreetings() {
-    music.pause();
-    greetingPlayer.showModal();
-    greetingClip.src = greetingVideo;
-    greetingClip.volume = volume.valueAsNumber / 100 || lastVolume / 100;
-    greetingClip.muted = music.muted;
-    greetingClip.play().catch(() => { /* Native play controls remain available. */ });
-  }
-  greetingPlayer.addEventListener('close', () => {
+  let hls, donationTimer, fadeTimer;
+  function releaseVideo() {
+    hls?.destroy();
+    hls = null;
     greetingClip.pause();
+    greetingClip.removeAttribute('src');
+    greetingClip.load();
+  }
+  function videoError() {
+    if (!greetingPlayer.open || greetingClip.hidden) return;
+    releaseVideo();
+    greetingClip.hidden = true;
+    retry.hidden = false;
+    retry.focus();
+  }
+  function startVideo() {
+    ready.hidden = retry.hidden = true;
+    greetingClip.hidden = false;
+    if (greetingVideo.endsWith('.mp4') || greetingClip.canPlayType('application/vnd.apple.mpegurl')) {
+      greetingClip.src = greetingVideo;
+    } else if (window.Hls?.isSupported()) {
+      // hls.js light 1.7.5 for browsers without native HLS.
+      hls = new Hls({ maxBufferLength: 16, maxMaxBufferLength: 24, backBufferLength: 16 });
+      hls.on(Hls.Events.ERROR, (_, data) => { if (data.fatal) videoError(); });
+      hls.loadSource(greetingVideo);
+      hls.attachMedia(greetingClip);
+    } else {
+      videoError();
+      return;
+    }
+    greetingClip.focus();
+    greetingClip.play().catch(error => {
+      if (error.name !== 'AbortError' && error.name !== 'NotAllowedError') videoError();
+    });
+  }
+  function revealQuestion() {
+    clearTimeout(donationTimer);
+    clearTimeout(fadeTimer);
+    finalGif.pause();
+    donation.hidden = true;
+    greetingPlayer.classList.add('dark');
+    ready.hidden = false;
+    ready.focus({ preventScroll: true });
+  }
+  function openGreetings(skipDonation = false) {
+    music.pause();
+    for (const media of [finalGif, greetingClip]) {
+      media.muted = music.muted;
+      try { media.volume = music.level; } catch { /* Hardware volume on mobile. */ }
+    }
+    donation.hidden = skipDonation;
+    greetingPlayer.classList.toggle('dark', skipDonation);
+    greetingPlayer.showModal();
+    if (skipDonation) return revealQuestion();
+    finalGif.currentTime = 0;
+    finalGif.play().catch(() => { /* The link and timed transition remain usable. */ });
+    donationTimer = setTimeout(() => {
+      greetingPlayer.classList.add('dark');
+      fadeTimer = setTimeout(revealQuestion, 500);
+    }, 4500);
+  }
+  $('finalLink').addEventListener('click', event => {
+    event.preventDefault();
+    revealQuestion();
+  });
+  ready.addEventListener('click', startVideo);
+  retry.addEventListener('click', startVideo);
+  greetingClip.addEventListener('error', videoError);
+  $('closeGreetings').addEventListener('click', () => greetingPlayer.close());
+  greetingPlayer.addEventListener('close', () => {
+    clearTimeout(donationTimer);
+    clearTimeout(fadeTimer);
+    finalGif.pause();
+    releaseVideo();
+    ready.hidden = retry.hidden = greetingClip.hidden = true;
+    if (location.hash === '#video') history.replaceState(history.state, '', location.pathname + location.search);
     if (!paused && !document.hidden) music.play();
   });
 
-  function go(index) {
+  function go(index, silent = false) {
     if (index < 0 || index > last || (started && page === index)) return;
     page = index;
     const chapter = chapters[page];
@@ -329,8 +407,12 @@ function mountRecap(streamMusic) {
     footer.hidden = !page;
     slides.replaceChildren(page ? chapterView(chapter) : cover);
     started = true;
-    paused = false;
-    changeTrack(chapter);
+    paused = silent;
+    if (silent) {
+      [$('track').textContent, $('artist').textContent] = songs[chapter.music];
+      music.current.audio.src = 'recap/' + chapter.file;
+      refreshPlayer();
+    } else changeTrack(chapter);
   }
 
   volume.addEventListener('input', () => {
@@ -394,13 +476,13 @@ function mountRecap(streamMusic) {
 
   document.addEventListener('visibilitychange', () => {
     if (greetingPlayer.open) {
-      if (document.hidden) greetingClip.pause();
+      if (document.hidden) { greetingClip.pause(); finalGif.pause(); }
       return;
     }
     if (document.hidden) music.pause();
     else if (started && !paused) music.play();
   });
-  window.addEventListener('pagehide', () => { music.pause(); greetingClip.pause(); });
+  window.addEventListener('pagehide', () => { music.pause(); greetingClip.pause(); finalGif.pause(); });
   // An explicit transition from the stream takes precedence over a previous visit.
   if (streamMusic) {
     setVolume(Math.round(music.level * 100));
@@ -418,4 +500,8 @@ function mountRecap(streamMusic) {
   } catch { /* Use the default when storage is unavailable. */ }
   if (location.hash === '#silent') volume.value = 0;
   setVolume(volume.valueAsNumber, false);
+  if (location.hash === '#video') {
+    go(last, true);
+    openGreetings(true);
+  }
 }
