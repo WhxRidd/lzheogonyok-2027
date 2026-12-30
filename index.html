@@ -394,6 +394,7 @@ h1.very-long{font-size:clamp(18px,3.38cqw,68px)}
   text-shadow:0 .045em .04em #110502,0 0 .1em #130702;paint-order:stroke fill;-webkit-text-stroke:.055em #301508}
 #sender{min-width:0;overflow-wrap:anywhere}
 #tipAmount{font-weight:inherit;white-space:nowrap}
+@media(min-width:821px){#mail.long-name{font-size:4.65cqw}}
 .donation #speech{font-size:max(14px,2.12cqw);line-height:1.08;letter-spacing:0;font-weight:500;
   color:white;margin:.43em auto 0;text-wrap:balance;overflow-wrap:anywhere}
 @keyframes tip-in{from{opacity:0;transform:translateY(.36em)}}
@@ -626,7 +627,7 @@ h1.very-long{font-size:clamp(18px,3.38cqw,68px)}
 
 <script src="crossfade.js?v=2"></script>
 <script src="host-motion.js?v=1"></script>
-<script src="recap/recap.js?v=7"></script>
+<script src="recap/recap.js?v=8"></script>
 <script>
 'use strict';
 const byId=id=>document.getElementById(id);
@@ -650,7 +651,7 @@ const episodes = [
     guest:'ВИА «Простыни»', role:'Три тенора • одна стирка',
     alt:'Три привидения с микрофоном в наушниках и золотых цепях',
     sender:'TayaTemnaya', tip:2027, alertVideo:'alerts/loft.mp4?v=2',
-    question:'Я второго января не смог найти свою куртку. Вы второго января выпустили трек ВТРОЁМ. Как вы вообще друг друга нашли?',
+    question:'Я второго января не смогла найти свою куртку. Вы второго января выпустили трек ВТРОЁМ. Как вы вообще друг друга нашли?',
     chat:'kymis145', line:'Я всё ещё за салатом.',
     choices:[
       ['С 31-го не расходились','Погоди. Так это всё ещё ТОТ короткий стрим?','chaika_muhomorpho','Я, по ходу, второй раз в этой очереди.'],
@@ -662,8 +663,8 @@ const episodes = [
     credit:'Лжедмитрий IV и DEEP-EX-SENSE',
     guest:'Мухомор Максим', role:'Единственный свидетель',
     alt:'Лесной мухомор с комиксом в руках',
-    sender:'mushroom_grib', tip:616, alertVideo:'alerts/mushroom.mp4?v=2',
-    question:'Дип, у нас опять украли Димона. Нашёл в лесу под ёлкой здоровый мешок. Изнутри просят не спойлерить альбом. Развязывать?',
+    sender:'Kto-to_in_the_wood', tip:616, alertVideo:'alerts/mushroom.mp4?v=2',
+    question:'Дип, у нас опять украли Димона. Нашла в лесу под ёлкой здоровый мешок. Изнутри просят не спойлерить альбом. Развязывать?',
     chat:'Dustbeanul', line:'Ну вы же сами заказали.',
     choices:[
       ['Дед, я просил у Димы фит','Мне нужен был один куплет! Куда мне в однушку целый дарк-театр?!','belLE07207','Обратно только в заводской упаковке.'],
@@ -673,9 +674,9 @@ const episodes = [
   {
     img:3, type:'31 июля • Сингл', title:'Жабры', clip:'recap/cut-03.mp3',
     credit:'Lodoss и DEEP-EX-SENSE',
-    guest:'Сельдь MC', role:'Участница шоу «Голос» под шубой',
+    guest:'МС Сельдь', role:'Участница шоу «Голос» под шубой',
     alt:'Селёдка под шубой в наушниках поёт в микрофон',
-    sender:'Svet_ochka1', tip:1250, alertVideo:'alerts/ok.mp4?v=2',
+    sender:'МС Сельдь', tip:1250, alertVideo:'alerts/ok.mp4?v=2',
     question:'Я попросила добавить меня на фит с Дипом и Лодоссом. Меня добавили в салат. Можно мне хотя бы один куплет?',
     chat:'mmarina_k', line:'Тут и так с составом беда.',
     choices:[
@@ -688,8 +689,8 @@ const episodes = [
     credit:'Лжедмитрий IV, DEEP-EX-SENSE, Сны Саламандры',
     guest:'Заяц', role:'Бодрствует с 14 августа',
     alt:'Заяц в ночном колпаке с красными от бессонницы глазами',
-    sender:'haruchiyo_311005', tip:427, alertVideo:'alerts/cat.mp4?v=2',
-    question:'Поставил ваш трек на ночь. Рядом с названием было написано «04:27». Я думал, это во сколько я усну.',
+    sender:'mari_kazy', tip:427, alertVideo:'alerts/cat.mp4?v=2',
+    question:'Поставила ваш трек на ночь. Рядом с названием было написано «04:27». Я думала, это во сколько я усну.',
     chat:'oblachko_s', line:'Пользователь в чате 139 дней подряд.',
     choices:[
       ['Это длительность трека','Я только вчера понял, что «Анти» — это предупреждение. Я думал, это у вас четвёртый на фите.','ridddler1337','А я думал, меня вырезали.'],
@@ -701,7 +702,7 @@ const episodes = [
     credit:'DEEP-EX-SENSE',
     guest:'МС Цикада', role:'Прямое включение из сугроба',
     alt:'Цикада в гавайской рубашке и тёмных очках загорает в шезлонге посреди сугроба',
-    sender:'zavaa9', tip:2001, alertVideo:'alerts/summer.mp4?v=2',
+    sender:'TayaTemnaya', tip:2001, alertVideo:'alerts/summer.mp4?v=2',
     question:'Дип выпустил «Песнь о лете» в сентябре. Я по его календарю сейчас в отпуске. Сланцы вмёрзли в Байкал. Когда у нас Новый год?',
     chat:'luchevsky', line:'Подписываюсь под вопросом.',
     choices:[
@@ -714,7 +715,7 @@ const episodes = [
     credit:'Лжедмитрий IV и DieSenpai в студии',
     guest:'Чайник', role:'Не чайные церемонии',
     alt:'Кипящий чайник в наушниках за микшерным пультом',
-    sender:'y_osir', tip:3000, alertVideo:'alerts/studio.mp4?v=2',
+    sender:'Чайник', tip:3000, alertVideo:'alerts/studio.mp4?v=2',
     question:'Видел на Бусти, как вы делаете биты из белого шума. Мужики, я у вас на кухне с 2014 года этот звук делаю. Где моё имя в титрах?',
     chat:'pufiuwu_purplab', line:'Кто опять включил вторую конфорку?',
     reaction:['Лесная хтонь','ШУУУУУУУУУУММММ'],
@@ -728,7 +729,7 @@ const episodes = [
     credit:'То, что не вошло в ролик RESONANCE',
     guest:'МС Цикада', role:'Премия «Голос дачного посёлка»',
     alt:'Растроганная цикада в золотой бабочке прижимает к себе награду в форме звезды',
-    sender:'lucinsia', tip:179, alertVideo:'alerts/rock.mp4?v=2',
+    sender:'МС Цикада', tip:179, alertVideo:'alerts/rock.mp4?v=2',
     question:'Дип, ты сказал, что с нейросеткой ради мема и без монетизации можно. Я сделала ремикс на своё «ц-ц-ц». Соседи скинулись мне на 179 ₽, чтобы я замолчала. Это монетизация?',
     chat:'usebess228', line:'Я два раза переводил.',
     choices:[
@@ -879,6 +880,7 @@ function message(sender,speech,tip,gif,alertVideo){
   stopAlertVideo();
   if(sender && alertVideo)playAlertVideo(alertVideo);
   byId('mail').hidden=!sender;byId('sender').textContent=sender;
+  byId('mail').classList.toggle('long-name',sender.length>16);
   byId('tipAmount').textContent=tip ? '- '+tip.toLocaleString('ru-RU')+' RUB!' : '';
   byId('speech').textContent=speech;
 }
