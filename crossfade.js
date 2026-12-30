@@ -6,6 +6,8 @@ class MusicCrossfade {
     this.id = element.id;
     this.onChange = onChange;
     this.level = 1;
+    this.musicGain = 1;
+    this.ducked = false;
     this.channels = [];
     this.revision = 0;
     this.state = 'paused';
@@ -44,8 +46,31 @@ class MusicCrossfade {
     for (const channel of this.channels) this.apply(channel);
   }
 
-  apply({ audio, weight, gain }) {
-    const value = Math.min(1, this.level * weight);
+  // Keep the alert fade independent from the track crossfade and the volume slider.
+  setDucked(active) {
+    if (this.ducked === active) return;
+    this.ducked = active;
+    clearTimeout(this.duckTimer);
+    const from = this.musicGain, to = active ? .25 : 1;
+    const start = performance.now(), duration = active ? 160 : 360;
+    const step = () => {
+      const progress = Math.min(1, (performance.now() - start) / duration);
+      this.musicGain = from + (to - from) * progress;
+      for (const channel of this.channels) this.apply(channel);
+      if (progress < 1) this.duckTimer = setTimeout(step, 16);
+    };
+    step();
+  }
+
+  volumeFor(channel) {
+    // Bells and video use the same master level, but are outside the music mix.
+    const factor = this.channels.includes(channel) ? this.musicGain : 1;
+    return Math.min(1, this.level * channel.weight * factor);
+  }
+
+  apply(channel) {
+    const { audio, gain } = channel;
+    const value = this.volumeFor(channel);
     if (audio.muted !== this.muted) audio.muted = this.muted;
     if (gain) gain.gain.value = value;
     else {
@@ -55,9 +80,9 @@ class MusicCrossfade {
 
   prepare(channel) {
     // On browsers with fixed media volume, mix through one shared Web Audio context.
-    const { audio, weight } = channel;
+    const { audio } = channel;
     if (!channel.gain && window.AudioContext && location.protocol !== 'file:' &&
-        Math.abs(audio.volume - this.level * weight) > .001) {
+        Math.abs(audio.volume - this.volumeFor(channel)) > .001) {
       try {
         this.context ||= new AudioContext();
         const gain = this.context.createGain();

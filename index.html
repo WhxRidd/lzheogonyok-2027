@@ -333,7 +333,12 @@ button:focus-visible,#log:focus-visible{outline:2px solid #fff;outline-offset:-4
 .picture.group-b{background-image:url("cicada-cast.webp");background-size:201% 201%}
 .picture.group-c{background-image:url("cast-c.jpg");background-size:201% 201%}
 .picture.cat{width:100%;height:100%;background-image:url("pryanya.webp");background-position:50% 38%}
-#donationGif{display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#02050a}
+#donationGif,#donationVideo{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+#donationGif{display:none}
+#donationVideo{opacity:0;background:transparent}
+#donationVideo.playing{opacity:1}
+.frame:has(#donationVideo.playing){background:transparent}
+.frame:has(#donationVideo.playing) :is(.picture,#donationGif){visibility:hidden}
 :is([data-mode=order],[data-mode=clock]) .alert{align-self:start}
 :is([data-mode=order],[data-mode=clock]) .monitor{aspect-ratio:16/9;box-shadow:none}
 :is([data-mode=order],[data-mode=clock]) #donationGif[src]{display:block}
@@ -518,7 +523,11 @@ h1.very-long{font-size:clamp(18px,3.38cqw,68px)}
     <div class="scene">
       <div class="alert">
         <div class="monitor">
-          <div class="frame"><div class="picture" id="picture" role="img" aria-label="Зелёная цикада в золотой бабочке самозабвенно поёт в микрофон"></div><img id="donationGif" alt=""></div>
+          <div class="frame">
+            <div class="picture" id="picture" role="img" aria-label="Зелёная цикада в золотой бабочке самозабвенно поёт в микрофон"></div>
+            <img id="donationGif" alt="">
+            <video id="donationVideo" playsinline preload="none" disablepictureinpicture aria-hidden="true"></video>
+          </div>
           <div class="stamp"><span id="mode">Эфир</span><time id="clock">23:50</time></div>
           <div class="caption"><strong id="guest">МС Цикада</strong><span id="role">Ведущая • Микрофон для красоты</span></div>
         </div>
@@ -570,18 +579,18 @@ h1.very-long{font-size:clamp(18px,3.38cqw,68px)}
 <canvas id="confetti" hidden aria-hidden="true"></canvas>
 <audio id="trackClip" preload="auto" loop></audio>
 
-<script src="crossfade.js"></script>
+<script src="crossfade.js?v=2"></script>
 <script src="recap/recap.js?v=6"></script>
 <script>
 'use strict';
 const byId=id=>document.getElementById(id);
-// Set gif on an episode or on chimes to replace the illustration during its alert.
+// Optional episode/chimes fields: gif replaces the illustration, alertVideo plays once over it.
 const episodes = [
   {
     img:9, type:'Заявка с кухни', title:'Плотнейший салат',
     guest:'МС Оливье', role:'Состав менялся 12 раз',
     alt:'Из хрустальной миски выглядывает оливье. Ложка стоит вертикально.',
-    sender:'mari_kazy', tip:500,
+    sender:'mari_kazy', tip:500, alertVideo:'alerts/kitchen.mp4',
     question:'Дип, ты написал «Всем плотнейший салат!». Я думал, это рецепт. У меня теперь в оливье ложка стоит. Я перевернул таз. Она висит.',
     chat:'kymis145', line:'Я за салатом занимал.',
     choices:[
@@ -594,7 +603,7 @@ const episodes = [
     credit:'Лжедмитрий IV, ТЕППО, DEEP-EX-SENSE',
     guest:'ВИА «Простыни»', role:'Три тенора • одна стирка',
     alt:'Три привидения с микрофоном в наушниках и золотых цепях',
-    sender:'TayaTemnaya', tip:2027,
+    sender:'TayaTemnaya', tip:2027, alertVideo:'alerts/loft.mp4',
     question:'Я второго января не смог найти свою куртку. Вы второго января выпустили трек ВТРОЁМ. Как вы вообще друг друга нашли?',
     chat:'kymis145', line:'Я всё ещё за салатом.',
     choices:[
@@ -607,7 +616,7 @@ const episodes = [
     credit:'Лжедмитрий IV и DEEP-EX-SENSE',
     guest:'Мухомор Максим', role:'Единственный свидетель',
     alt:'Лесной мухомор с комиксом в руках',
-    sender:'mushroom_grib', tip:616,
+    sender:'mushroom_grib', tip:616, alertVideo:'alerts/mushroom.mp4',
     question:'Дип, у нас опять украли Димона. Нашёл в лесу под ёлкой здоровый мешок. Изнутри просят не спойлерить альбом. Развязывать?',
     chat:'Dustbeanul', line:'Ну вы же сами заказали.',
     choices:[
@@ -620,7 +629,7 @@ const episodes = [
     credit:'Lodoss и DEEP-EX-SENSE',
     guest:'Сельдь MC', role:'Участница шоу «Голос» под шубой',
     alt:'Селёдка под шубой в наушниках поёт в микрофон',
-    sender:'Svet_ochka1', tip:1250,
+    sender:'Svet_ochka1', tip:1250, alertVideo:'alerts/ok.mp4',
     question:'Я попросила добавить меня на фит с Дипом и Лодоссом. Меня добавили в салат. Можно мне хотя бы один куплет?',
     chat:'mmarina_k', line:'Тут и так с составом беда.',
     choices:[
@@ -633,7 +642,7 @@ const episodes = [
     credit:'Лжедмитрий IV, DEEP-EX-SENSE, Сны Саламандры',
     guest:'Заяц', role:'Бодрствует с 14 августа',
     alt:'Заяц в ночном колпаке с красными от бессонницы глазами',
-    sender:'haruchiyo_311005', tip:427,
+    sender:'haruchiyo_311005', tip:427, alertVideo:'alerts/cat.mp4',
     question:'Поставил ваш трек на ночь. Рядом с названием было написано «04:27». Я думал, это во сколько я усну.',
     chat:'oblachko_s', line:'Пользователь в чате 139 дней подряд.',
     choices:[
@@ -646,7 +655,7 @@ const episodes = [
     credit:'DEEP-EX-SENSE',
     guest:'МС Цикада', role:'Прямое включение из сугроба',
     alt:'Цикада в гавайской рубашке и тёмных очках загорает в шезлонге посреди сугроба',
-    sender:'zavaa9', tip:2001,
+    sender:'zavaa9', tip:2001, alertVideo:'alerts/summer.mp4',
     question:'Дип выпустил «Песнь о лете» в сентябре. Я по его календарю сейчас в отпуске. Сланцы вмёрзли в Байкал. Когда у нас Новый год?',
     chat:'luchevsky', line:'Подписываюсь под вопросом.',
     choices:[
@@ -659,7 +668,7 @@ const episodes = [
     credit:'Лжедмитрий IV и DieSenpai в студии',
     guest:'Чайник', role:'Не чайные церемонии',
     alt:'Кипящий чайник в наушниках за микшерным пультом',
-    sender:'y_osir', tip:3000,
+    sender:'y_osir', tip:3000, alertVideo:'alerts/studio.mp4',
     question:'Видел на Бусти, как вы делаете биты из белого шума. Мужики, я у вас на кухне с 2014 года этот звук делаю. Где моё имя в титрах?',
     chat:'pufiuwu_purplab', line:'Кто опять включил вторую конфорку?',
     reaction:['Лесная хтонь','ШУУУУУУУУУУММММ'],
@@ -673,7 +682,7 @@ const episodes = [
     credit:'То, что не вошло в ролик RESONANCE',
     guest:'МС Цикада', role:'Премия «Голос дачного посёлка»',
     alt:'Растроганная цикада в золотой бабочке прижимает к себе награду в форме звезды',
-    sender:'lucinsia', tip:179,
+    sender:'lucinsia', tip:179, alertVideo:'alerts/rock.mp4',
     question:'Дип, ты сказал, что с нейросеткой ради мема и без монетизации можно. Я сделала ремикс на своё «ц-ц-ц». Соседи скинулись мне на 179 ₽, чтобы я замолчала. Это монетизация?',
     chat:'usebess228', line:'Я два раза переводил.',
     choices:[
@@ -697,6 +706,8 @@ function clearTimers(){timeouts.forEach(clearTimeout);timeouts=[]}
 const volume=byId('streamVolume');
 const volumeKey='lzheogonyok.stream.volume';
 const bells=[];
+const alertPlayer=byId('donationVideo');
+const alertChannel={audio:alertPlayer,weight:1};
 const music=new MusicCrossfade(byId('trackClip'),state=>{
   const id=state==='playing'?'nowPlaying':state==='loading'?'trackLoading':'retryTrack';
   for(const item of byId('trackStatus').children)item.hidden=item.id!==id;
@@ -711,6 +722,8 @@ function applyVolume(){
   volume.setAttribute('aria-valuetext',text);
   music.setVolume(volume.valueAsNumber/100);
   for(const bell of bells)music.apply(bell);
+  music.apply(alertChannel);
+  if(alertPlayer.src)music.prepare(alertChannel);
 }
 applyVolume();
 volume.addEventListener('input',()=>{
@@ -731,6 +744,7 @@ function resetClip(){
 }
 byId('retryTrack').addEventListener('click',()=>music.play());
 function stopStreamAudio(){
+  stopAlertVideo();
   music.pause();
   for(const bell of bells)bell.audio.pause();
 }
@@ -778,21 +792,54 @@ function television(index,cast,time){
 const rubles = value => value.toLocaleString('ru-RU') + ' ₽';
 const alertGif=byId('donationGif');
 alertGif.onerror=()=>alertGif.removeAttribute('src');
-function message(sender,speech,tip,gif){
+let alertRevision=0;
+function stopAlertVideo(){
+  if(!alertPlayer.src)return;
+  ++alertRevision;
+  music.setDucked(false);
+  alertPlayer.classList.remove('playing');
+  alertPlayer.pause();
+  alertPlayer.removeAttribute('src');
+  alertPlayer.load();
+}
+async function playAlertVideo(src){
+  const revision=++alertRevision;
+  alertPlayer.src=src;
+  music.apply(alertChannel);
+  music.prepare(alertChannel);
+  try{
+    await alertPlayer.play();
+  }catch{
+    // A reply or another donation may have replaced this video while it loaded.
+    if(revision===alertRevision)stopAlertVideo();
+  }
+}
+alertPlayer.onplaying=()=>{
+  if(alertPlayer.paused||alertPlayer.readyState<2)return;
+  alertPlayer.classList.add('playing');
+  music.setDucked(mode==='order');
+};
+alertPlayer.onwaiting=()=>{if(alertPlayer.readyState<3)music.setDucked(false)};
+alertPlayer.onpause=()=>{if(alertPlayer.paused&&!alertPlayer.ended)stopAlertVideo()};
+alertPlayer.onended=()=>{if(alertPlayer.ended)stopAlertVideo()};
+alertPlayer.onerror=()=>{if(alertPlayer.error)stopAlertVideo()};
+function message(sender,speech,tip,gif,alertVideo){
   const box=byId('message');
   byId(sender?'alertText':'scriptText').append(box);
   box.classList.toggle('donation',Boolean(sender));
   if(sender && gif)alertGif.src=gif;
   else if(alertGif.src)alertGif.removeAttribute('src');
+  stopAlertVideo();
+  if(sender && alertVideo)playAlertVideo(alertVideo);
   byId('mail').hidden=!sender;byId('sender').textContent=sender;
   byId('tipAmount').textContent=tip ? '- '+tip.toLocaleString('ru-RU')+' RUB!' : '';
   byId('speech').textContent=speech;
 }
-function write({title,eyebrow,credit='',sender='',tip,gif,speech,style=''}){
+function write({title,eyebrow,credit='',sender='',tip,gif,alertVideo,speech,style=''}){
   byId('title').className=style;
   byId('title').textContent=title; byId('eyebrow').textContent=eyebrow;
   byId('credit').textContent=credit;byId('credit').hidden=!credit;
-  message(sender,speech,tip,gif);byId('bellRow').hidden=true;
+  message(sender,speech,tip,gif,alertVideo);byId('bellRow').hidden=true;
 }
 const audience=[
   ['TayaTemnaya','Я утром досмотрю'],
@@ -855,7 +902,7 @@ function chat(name,line){
 document.fonts.ready.then(toLatest);
 addEventListener('resize',toLatest);
 const target=25000, openingTotal=14750;
-const chimes={sender:'quasar__96',tip:2000};
+const chimes={sender:'quasar__96',tip:2000,alertVideo:'alerts/lights.mp4'};
 const finalTip={sender:'tieheh',tip:250};
 function latestDonor({sender,tip}){
   const box=byId('donor'),name=document.createElement('span'),sum=document.createElement('span');
@@ -996,6 +1043,7 @@ function chime(first){
 }
 function openRecap(){
   if(mode==='recap')return;
+  stopAlertVideo();
   mode='recap';clearTimers();stopConfetti();
   window.removeEventListener('resize',toLatest);
   window.removeEventListener('pagehide',stopStreamAudio);
