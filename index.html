@@ -254,8 +254,11 @@ button:focus-visible,#log:focus-visible{outline:2px solid #fff;outline-offset:-4
 }
 .lens{position:absolute;inset:1.5% 1.05% 2.45%;background:#031d22;clip-path:polygon(0 6%,2.9% 0,98% 0,100% 4%,100% 98%,99% 100%,2% 100%,0 96%);box-shadow:0 0 0 1px #00201a}
 .feed{position:absolute;inset:.55% .36% .66%;background:#071413 url("holiday-hosts.webp") center top /auto 200.6% no-repeat;
-  clip-path:polygon(0 6%,3% 0,98% 0,100% 4%,100% 98%,99% 100%,2% 100%,0 96%);
-  box-shadow:inset 0 0 1.4vw #0007,inset 0 -.19vw #06dbcc99}
+  clip-path:polygon(0 6%,3% 0,98% 0,100% 4%,100% 98%,99% 100%,2% 100%,0 96%)}
+.feed::after{content:'';position:absolute;inset:0;box-shadow:inset 0 0 1.4vw #0007,inset 0 -.19vw #06dbcc99}
+.feed svg{display:none;width:100%;height:100%;overflow:hidden}
+.cams.layered .feed{background-image:url("studio.webp")}
+.cams.layered .feed svg{display:block}
 .cam:last-child{transform:scaleX(-1)}
 .cam:last-child .feed{background-position:center bottom}
 .cam:after,.cam:before{content:'';position:absolute;z-index:1;pointer-events:none}
@@ -513,8 +516,48 @@ h1.very-long{font-size:clamp(18px,3.38cqw,68px)}
 <body data-mode="intro">
 <main class="studio">
   <div class="cams" role="img" aria-label="Слева кабанчик у микрофона, справа красный пожарный гидрант. Оба в новогодних шапках с белыми помпонами.">
-    <div class="cam"><div class="lens"><div class="feed"></div></div></div>
-    <div class="cam"><div class="lens"><div class="feed"></div></div></div>
+    <div class="cam"><div class="lens"><div class="feed">
+      <svg viewBox="0 0 1254 625" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <image id="boarPhoto" href="holiday-hosts.webp" width="1254" height="1254"/>
+          <clipPath id="boarBody"><path d="M172 626Q223 516 312 404L361 348Q338 321 343 259
+            L311 310H261Q191 141 333 53Q389 -15 503 17Q574 2 635 57Q702 57 739 126
+            Q783 86 811 83Q818 150 800 223L795 265L842 282Q877 246 906 284
+            Q949 343 922 391Q918 449 878 504L893 626Z"/></clipPath>
+          <clipPath id="boarTuft"><path d="M242 292Q253 267 310 275L315 299
+            C380 357 311 452 231 410C176 386 178 305 242 292Z"/></clipPath>
+        </defs>
+        <g transform="translate(535 195) scale(1.08) translate(-535 -195)">
+          <g id="boarNod">
+            <use href="#boarPhoto" clip-path="url(#boarBody)"/>
+            <g id="boarPom"><use href="#boarPhoto" clip-path="url(#boarTuft)"/></g>
+          </g>
+        </g>
+      </svg>
+    </div></div></div>
+    <div class="cam"><div class="lens"><div class="feed">
+      <svg viewBox="0 629 1254 625" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <image id="hydrantPhoto" href="holiday-hosts.webp" width="1254" height="1254"/>
+          <clipPath id="hydrantBody"><path clip-rule="evenodd" d="M467 821Q379 723 504 679L553 628H709
+            Q811 672 824 807L783 813L746 767Q765 810 748 830L757 841V866Q781 882 760 889
+            V910H741V922H717V939H751L787 953L794 971H805V984H824V1012H805
+            Q797 1156 755 1156Q735 1155 719 1126V1238H742V1253H438V1238H461V1126
+            Q441 1160 417 1154Q380 1142 377 1012H357V984H376V972H387L391 954L430 940H466
+            V923H438V910H422V890Q399 878 424 866V841L440 836V826H467Z
+            M386 1020Q391 1144 424 1145Q448 1148 460 1105V1058H437V1043H404Z
+            M720 1055V1104Q736 1153 761 1145Q790 1136 793 1020L783 1043H741V1055Z"/></clipPath>
+          <clipPath id="hydrantTuft"><path d="M781 812L776 792L821 781L825 795
+            C896 799 891 902 825 911Q774 913 759 855Q760 825 781 812Z"/></clipPath>
+        </defs>
+        <g transform="translate(590 942) scale(1.09) translate(-590 -942)">
+          <g id="hydrantRock">
+            <use href="#hydrantPhoto" clip-path="url(#hydrantBody)"/>
+            <g id="hydrantPom"><use href="#hydrantPhoto" clip-path="url(#hydrantTuft)"/></g>
+          </g>
+        </g>
+      </svg>
+    </div></div></div>
   </div>
   <section class="stage" aria-label="Новогоднее шоу">
     <div class="volume">
@@ -582,6 +625,7 @@ h1.very-long{font-size:clamp(18px,3.38cqw,68px)}
 <audio id="trackClip" preload="auto" loop></audio>
 
 <script src="crossfade.js?v=2"></script>
+<script src="host-motion.js?v=1"></script>
 <script src="recap/recap.js?v=7"></script>
 <script>
 'use strict';
@@ -714,6 +758,7 @@ const music=new MusicCrossfade(byId('trackClip'),state=>{
   const id=state==='playing'?'nowPlaying':state==='loading'?'trackLoading':'retryTrack';
   for(const item of byId('trackStatus').children)item.hidden=item.id!==id;
 });
+const stopHosts=window.animateHosts?.(music,alertPlayer,silentMotion);
 try{
   const level=Number(localStorage.getItem(volumeKey)) || JSON.parse(localStorage.getItem('lzheogonyok.recap.volume'))?.level;
   if(Number.isInteger(level) && level>0 && level<=100)volume.value=level;
@@ -1045,6 +1090,7 @@ function chime(first){
 }
 function openRecap(){
   if(mode==='recap')return;
+  stopHosts?.();
   stopAlertVideo();
   mode='recap';clearTimers();stopConfetti();
   window.removeEventListener('resize',toLatest);
