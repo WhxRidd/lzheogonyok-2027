@@ -663,7 +663,7 @@ const episodes = [
     credit:'Лжедмитрий IV и DEEP-EX-SENSE',
     guest:'Мухомор Максим', role:'Единственный свидетель',
     alt:'Лесной мухомор с комиксом в руках',
-    sender:'Kto-to_in_the_wood', tip:616, alertVideo:'alerts/mushroom.mp4?v=2',
+    sender:'Kto-to_in_the_wood', tip:666, alertVideo:'alerts/mushroom.mp4?v=2',
     question:'Дип, у нас опять украли Димона. Нашла в лесу под ёлкой здоровый мешок. Изнутри просят не спойлерить альбом. Развязывать?',
     chat:'Dustbeanul', line:'Ну вы же сами заказали.',
     choices:[
@@ -953,6 +953,10 @@ addEventListener('resize',toLatest);
 const target=25000, openingTotal=14750;
 const chimes={sender:'quasar__96',tip:2000,alertVideo:'alerts/lights.mp4?v=2'};
 const finalTip={sender:'tieheh',tip:250};
+function orderTotal(count){
+  return episodes.slice(0,count).reduce((sum,order)=>sum+order.tip,openingTotal);
+}
+const closingTotal=orderTotal(episodes.length)+finalTip.tip;
 function latestDonor({sender,tip}){
   const box=byId('donor'),name=document.createElement('span'),sum=document.createElement('span');
   name.textContent=sender;
@@ -995,8 +999,7 @@ function show(index){
   const ep=episodes[index];
   selectClip(ep);
   television(ep.img,ep,'23:'+(51+index));
-  const total=episodes.slice(0,index+1).reduce((sum,order)=>sum+order.tip,openingTotal);
-  goal(total,ep);
+  goal(orderTotal(index+1),ep);
   write({...ep,eyebrow:'Донат '+(index+1)+'/'+episodes.length+'  •  '+ep.type,speech:ep.question});
   announceTip(ep);
   chat(ep.chat,ep.line);
@@ -1084,7 +1087,7 @@ function chime(first){
     if(i<11)schedule(strike,870);
     else {
       skip.hidden=true;
-      goal(target,finalTip);byId('clock').textContent='00:00';
+      goal(closingTotal,finalTip);byId('clock').textContent='00:00';
       schedule(finale,2100);
     }
   }
@@ -1124,7 +1127,7 @@ function finale(){
     byId('trackStatus').hidden=false;
     music.play();
   }
-  goal(target,finalTip);byId('date').textContent='1 января 2027';
+  goal(closingTotal,finalTip);byId('date').textContent='1 января 2027';
   television(8,{guest:'ЛжеДипы и чат',role:'Дождались!',alt:'МС Цикада, заяц, привидение и мухомор встречают Новый год вместе'},'00:00');
   write({eyebrow:'DEEP-EX-SENSE  ✦  Лжедмитрий IV',title:'С Новым годом!',style:'final',
     speech:'Дип, Дима, спасибо за вашу музыку и за вечера, когда заходишь на стрим на пять минут, а уходишь уже утром.\n\nЖелаю вам в 2027-м на концерте опустить микрофоны и услышать, как весь зал до последнего слова дочитывает за вас. Обнял обоих!'});
@@ -1133,7 +1136,7 @@ function finale(){
   celebrate();
 }
 function battle(){
-  mode='battle';stopConfetti();goal(target+11000,{sender:'kod3112',tip:11000});
+  mode='battle';stopConfetti();goal(closingTotal+11000,{sender:'kod3112',tip:11000});
   television(12,{guest:'МС Пряник',role:'Тульский • вызван по ошибке',alt:'Надкушенный пряничный человечек в золотых цепях на рэп-баттле'},'00:01');
   write({eyebrow:'Попытка сократить стрим  •  Дубль 49',title:'Пряникозавершение',style:'very-long',
     credit:'Баттл за микрофон • МС Пряник против Пряника',speech:''});
